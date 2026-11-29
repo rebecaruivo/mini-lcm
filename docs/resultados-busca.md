@@ -218,3 +218,51 @@ NDCG@10, só notas da IA, grade de 0 a 0,7:
 - Custo: o Gemma leva 358 ms por produto na indexação (uma vez, 1,4 h para o catálogo) e
   cerca de 0,3 s a mais por consulta. Aceitável aqui; num catálogo de milhões de anúncios
   novos por dia, o custo entraria na decisão.
+
+## EmbeddingGemma 2 também nas fotos (um modelo só)
+
+Os vetores das fotos com o EmbeddingGemma 2 foram calculados numa GPU T4 do Google Colab
+(`notebooks/gemma_fotos_colab.ipynb`; ~0,73 s por foto, 13.982 fotos, cerca de 3 h; na CPU
+seriam ~20 s por foto). Comparação com o CLIP + Gemma com a mesma régua: só notas da IA e o
+mesmo gabarito. O `julgar` das buscas com as fotos do Gemma acrescentou produtos ao gabarito,
+então os dois sistemas foram medidos de novo (os números do CLIP + Gemma mudam em relação à
+seção anterior).
+
+NDCG@10 por peso da imagem (`avaliacao/comparacao-gemma.txt`; gráfico: `mini-lcm graficos
+avaliacao/comparacao-gemma.txt`):
+
+| Peso | bonecas, Gemma | bonecas, CLIP + Gemma | placas, Gemma | placas, CLIP + Gemma |
+|---|---|---|---|---|
+| 0 | 0,594 | 0,594 | **0,631** | 0,631 |
+| 0,2 | 0,642 | 0,614 | 0,583 | **0,634** |
+| 0,4 | 0,676 | **0,651** | 0,463 | 0,575 |
+| 0,5 | 0,700 | 0,609 | 0,440 | 0,400 |
+| 0,7 | 0,721 | 0,503 | 0,389 | 0,142 |
+| 1 | **0,809** | 0,434 | 0,364 | 0,111 |
+
+(consultas de escolha)
+
+- Nas bonecas, a foto do Gemma é muito melhor que a do CLIP: a curva sobe até "só foto",
+  enquanto a do CLIP cai acima de 0,4. Nas placas, nenhuma das fotos ajuda.
+- **Regra fixada: nunca 100% imagem.** Com peso 1, o título deixa de contar; consultas cuja
+  informação está só no texto perdem. Na comparação pareada entre 0,7 e 1 nas bonecas
+  (`avaliar --comparar 0.7,1`), a diferença média é +0,088 com intervalo de 95% de −0,074 a
+  +0,216: os dois pesos não se distinguem com estas consultas. Três consultas visuais
+  ganham com mais foto (+0,22 a +0,27) e a de intenção "presente para menina de 6 anos"
+  perde (−0,246), porque a faixa etária está no título, não na foto.
+- **Pesos escolhidos:** bonecas 0,7 (o maior da grade abaixo de 1), placas 0 (o melhor).
+
+| Com os pesos escolhidos | CLIP + Gemma (0,4 e 0,2) | Gemma sozinho (0,7 e 0) |
+|---|---|---|
+| bonecas, escolha | 0,651 | **0,721** |
+| placas, escolha | **0,634** | 0,631 |
+| **média, escolha** | 0,643 | **0,676** |
+| bonecas, conferência | 0,518 | **0,651** |
+| placas, conferência | 0,641 | **0,651** |
+| **média, conferência** | 0,580 | **0,651** |
+
+**Leitura:** o Gemma sozinho ganha nos dois conjuntos, com a vantagem nas bonecas, e passa
+a ser o padrão (`EMBEDDER=gemma2`). Um modelo só para texto e foto também simplifica a
+manutenção e um futuro fine-tuning (que melhora os dois canais de uma vez). O custo é a
+indexação das fotos, que pede GPU. Ressalva: 6 consultas por categoria na escolha e 2 na
+conferência.

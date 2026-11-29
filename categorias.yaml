@@ -24,8 +24,8 @@
 #                     vazamento: ver amazon.importar_por_usuarios.
 # peso_imagem:        peso da imagem na fusão da busca (0 = só texto, 1 = só imagem), escolhido
 #                     nas consultas de avaliacao/consultas-escolha.yaml PARA O EMBEDDER PADRÃO
-#                     (clip+gemma2). Com clip+e5, os melhores foram 0,5 e 0 (ver
-#                     docs/resultados-busca.md)
+#                     (gemma2), com a regra "nunca 100% imagem". Com clip+gemma2, os melhores
+#                     foram 0,4 e 0,2; com clip+e5, 0,5 e 0 (ver docs/resultados-busca.md)
 # recomendacao:       parâmetros escolhidos no CONJUNTO DE ESCOLHA de cada categoria (cortes por
 #                     data mais antigos; a conferência não foi usada). Ver docs/resultados-recomendacao.md.
 #   meia_vida:          decaimento pela recência no perfil e na coocorrência, em avaliações
@@ -45,7 +45,7 @@ categorias:
     selecao: usuarios
     min_avaliacoes_usuario: 5
     catalogo_completo: true
-    peso_imagem: 0.4
+    peso_imagem: 0.7
     recomendacao:
       meia_vida: 2
       janela_dias: 30
@@ -63,7 +63,7 @@ categorias:
     selecao: usuarios
     min_avaliacoes_usuario: 5
     catalogo_completo: true
-    peso_imagem: 0.2
+    peso_imagem: 0
     recomendacao:
       meia_vida: 1
       janela_dias: 90

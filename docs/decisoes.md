@@ -426,6 +426,30 @@ rodada uma vez, com o valor escolhido. Tabelas em `resultados-recomendacao.md`.
 
 ---
 
+## 2026-11-29 · EmbeddingGemma 2 nos dois canais, com peso da imagem abaixo de 1
+
+**Decisão:** `EMBEDDER=gemma2` vira o padrão: o EmbeddingGemma 2 codifica títulos e fotos.
+Peso da imagem: 0,7 nas bonecas e 0 nas placas.
+
+**Motivo:** com a mesma régua (só notas da IA, mesmo gabarito), o NDCG@10 médio vai de 0,643
+(CLIP nas fotos, Gemma no texto) para 0,676 no conjunto de escolha e de 0,580 para 0,651 no de
+conferência; a vantagem está nas bonecas. Um modelo só também simplifica a manutenção e o
+fine-tuning planejado.
+
+**Regra do peso: nunca 100% imagem.** O melhor peso das bonecas no conjunto de escolha foi 1
+(0,809), mas com peso 1 o título deixa de contar. Na comparação pareada, 0,7 e 1 não se
+distinguem (diferença +0,088, intervalo de 95% de −0,074 a +0,216), e a consulta de intenção
+"presente para menina de 6 anos" perde 0,246 com peso 1. Foi escolhido o maior peso da grade
+abaixo de 1. Nas placas, o melhor peso é 0 (toda placa parece igual na foto).
+
+**Custo:** as fotos levam ~0,73 s cada numa GPU T4 (Colab gratuito) e ~20 s sem GPU; a
+indexação é feita uma vez (`notebooks/gemma_fotos_colab.ipynb`).
+
+**Alternativas:** CLIP + Gemma (pior nas bonecas, dois modelos); peso 1 nas bonecas
+(melhor estimativa pontual, mas sem o texto e sem diferença demonstrável em relação a 0,7).
+
+---
+
 ## 2026-11-28 · Nomes dos conjuntos: escolha e conferência
 
 **Decisão:** os conjuntos de avaliação passam a ter o nome do papel que cumprem, em todo o

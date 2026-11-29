@@ -22,10 +22,10 @@ O projeto tem três partes:
 - **Testando um modelo novo com a mesma régua.** O EmbeddingGemma 2 no canal de texto
   superou o e5 (NDCG@10 de 0,680 contra 0,652, e 0,580 contra 0,490 na conferência), mas só
   depois de cada modelo receber o seu próprio peso da imagem.
-- **O peso da foto depende da categoria e do modelo de texto.** Toda placa parece igual na
-  foto: com o e5 no texto, a foto atrapalha nas placas (melhor peso 0) e ajuda nas bonecas
-  (0,5). Com o EmbeddingGemma 2, que entende melhor as buscas descritivas, a foto pesa
-  menos: 0,4 nas bonecas e 0,2 nas placas, onde quase não muda o resultado.
+- **Um modelo só para texto e foto.** Com o EmbeddingGemma 2 também nas fotos (vetores
+  calculados numa GPU do Colab), a busca nas bonecas sobe de 0,651 para 0,721 de NDCG@10;
+  nas placas, toda placa parece igual na foto, e o melhor é só texto. Peso da imagem: 0,7
+  nas bonecas (regra: nunca 100% imagem) e 0 nas placas.
 - **O momento prevê mais que a pessoa.** Na recomendação, "o que está em alta nas últimas
   semanas" ganha de qualquer método personalizado isolado. Juntar o gosto da pessoa ao
   que está em alta é o melhor nas bonecas (hit@10 de 0,126) e não acrescenta nada nas placas.
@@ -44,7 +44,7 @@ O projeto tem três partes:
 consulta "boneca gótica de cabelo rosa"  +  filtros (categoria, preço, condição)
    │
    ├─ EmbeddingGemma 2 ─► compara com os TÍTULOS ──► lista A
-   └─ CLIP (texto) ─────► compara com as FOTOS ────► lista B
+   └─ EmbeddingGemma 2 ─► compara com as FOTOS ────► lista B
                                                       │
           Reciprocal Rank Fusion, com o peso da imagem da categoria
                          │  remoção de duplicatas
@@ -56,6 +56,8 @@ consulta "boneca gótica de cabelo rosa"  +  filtros (categoria, preço, condiç
   combinar pelas posições evita que um domine o outro. O peso da imagem é escolhido por
   categoria (`categorias.yaml`).
 - **Filtros antes da ordenação:** "até US$ 30" nunca devolve um produto mais caro.
+- **Um modelo para os dois canais:** o EmbeddingGemma 2 põe texto e imagem no mesmo espaço;
+  o CLIP e o multilingual-e5 continuam disponíveis como alternativas (`EMBEDDER`).
 - **Consultas em português** encontram produtos descritos em inglês (modelos multilíngues).
 - **Vetores** em pgvector (Postgres/Supabase) ou em arquivos locais, com a mesma interface.
 
@@ -138,8 +140,14 @@ Na avaliação com gabarito (só notas da IA, cada modelo com o seu melhor peso 
 | multilingual-e5 (pesos 0,5 e 0) | 0,652 | 0,490 | 30 |
 | **EmbeddingGemma 2 (pesos 0,4 e 0,2)** | **0,680** | **0,580** | 358 |
 
-O EmbeddingGemma 2 é o padrão no texto; o canal de imagem dele leva cerca de 20 s por
-foto sem GPU, e o CLIP continua nas fotos.
+Com o EmbeddingGemma 2 também nas fotos (mesmo gabarito para os dois, só notas da IA):
+
+| Sistema | NDCG@10, escolha | NDCG@10, conferência |
+|---|---|---|
+| CLIP nas fotos + Gemma no texto (pesos 0,4 e 0,2) | 0,643 | 0,580 |
+| **EmbeddingGemma 2 nos dois canais (pesos 0,7 e 0)** | **0,676** | **0,651** |
+
+As fotos com o Gemma levam ~0,73 s cada numa GPU T4 (Colab) e ~20 s sem GPU.
 
 **Recomendação** (hit@10 na conferência, cortes por data de 2018–2019 a 2023, catálogo completo;
 bonecas: 1.876 casos de 1.101 pessoas; placas: 228 casos de 144 pessoas;
@@ -154,13 +162,14 @@ bonecas: 1.876 casos de 1.101 pessoas; placas: 228 casos de 144 pessoas;
 | híbrido (perfil + coocorrência) | 0,063 (0,052–0,076) | 0,031 (0,012–0,054) |
 | **híbrido + em alta** | **0,126** (0,110–0,142) | 0,070 (0,040–0,105) |
 
-**Custo** (CPU de notebook, sem GPU; modelos locais gratuitos)
+**Custo** (CPU de notebook, salvo indicação; modelos locais gratuitos)
 
 | Etapa | Itens | ms por item | US$ |
 |---|---|---|---|
 | vetores de texto (EmbeddingGemma 2, só título) | 13.984 | 358 | 0 |
 | vetores de texto (multilingual-e5, só título) | 13.984 | 30 | 0 |
 | vetores de imagem (CLIP, com download da foto) | 18.339 | 191 | 0 |
+| vetores de imagem (EmbeddingGemma 2, GPU T4 no Colab gratuito) | 13.982 | ~730 | 0 |
 | julgamento de relevância (Gemini 3.5 Flash-Lite) | 629 | 7.067 | ~1,2 milhão de tokens no total |
 
 ## Como rodar
@@ -212,11 +221,10 @@ mini_lcm/
   juiz.py, calibracao.py     juiz de IA, kappa, amostras de calibração e auditoria
   rotulagem_html.py          página de rotulagem com fotos
   graficos.py                gráficos das grades de peso (terminal ou PNG)
-  manipulacao.py             teste de foto copiada: risco por peso da imagem
   custo.py, cli.py, config.py  medição de custo, linha de comando, configuração
 avaliacao/                   rubrica, consultas e gabarito (notas humanas e da IA)
 notebooks/                   tarefas que precisam de GPU (Google Colab)
-scripts/                     análises avulsas e gráficos genéricos (graficos.py)
+scripts/                     download dos dados e análises avulsas
 docs/                        decisões, resultados e passo a passo
 categorias.yaml              categorias, filtros e parâmetros escolhidos no conjunto de escolha
 ```
@@ -235,8 +243,6 @@ categorias.yaml              categorias, filtros e parâmetros escolhidos no con
 
 ## Próximos passos
 
-- EmbeddingGemma 2 também nas fotos (um modelo só para texto e imagem), com os vetores das
-  fotos calculados numa GPU do Colab (`notebooks/gemma_fotos_colab.ipynb`).
 - Fine-tuning do EmbeddingGemma 2 com buscas sintéticas geradas a partir dos produtos,
   medido nas mesmas consultas do gabarito.
 - Peso da imagem que depende da consulta (mais imagem em buscas visuais, mais texto em
