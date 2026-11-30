@@ -306,16 +306,18 @@ sobem (estão no `.gitignore`). O gabarito (`avaliacao/gabarito.json`) sobe, e
 
 ## 15. Fine-tuning do EmbeddingGemma 2: buscas sintéticas
 O fine-tuning precisa de pares (busca, produto certo). O Gemini escreve 4 buscas por produto
-(nome, visual, funcional, intenção) pela API de lotes, que custa metade do preço. Decisões em
-`docs/decisoes.md`.
+(nome, visual, funcional, intenção). Decisões em `docs/decisoes.md`.
 ```bash
-mini-lcm sinteticas enviar --simular     # monta o pedido; 3 prompts de exemplo em dados/sinteticas/pedido-exemplo.txt
-mini-lcm sinteticas enviar               # envia o lote (2.000 produtos por categoria)
-mini-lcm sinteticas status               # PENDING/RUNNING/SUCCEEDED (pode levar de minutos a horas)
-mini-lcm sinteticas baixar --esperar     # espera terminar, monta os pares e remove os parecidos com o gabarito
+mini-lcm sinteticas gerar --simular      # monta os pedidos; 3 prompts de exemplo em dados/sinteticas/pedido-exemplo.txt
+mini-lcm sinteticas gerar                # uma chamada por produto, com pausa; Ctrl+C e rodar de novo continua
+mini-lcm sinteticas montar               # pares filtrados, sem os parecidos com o gabarito
 ```
+Com faturamento ativo no Google AI Studio, a API de lotes faz o mesmo pela metade do preço:
+`mini-lcm sinteticas enviar`, depois `mini-lcm sinteticas baixar --esperar` (o plano gratuito
+recusa lotes com 400 FAILED_PRECONDITION).
+
 Saída: `dados/sinteticas/pares.jsonl` (fora do git), com a busca, o produto no formato do
-modelo, o tipo e o conjunto (treino ou acompanhamento). O `baixar` mostra uma amostra: leia
+modelo, o tipo e o conjunto (treino ou acompanhamento). O `montar` mostra uma amostra: leia
 antes de treinar.
 
 ## Se algo der errado

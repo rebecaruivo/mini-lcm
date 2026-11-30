@@ -27,8 +27,8 @@
     mini-lcm avaliar-recomendacao --categoria bonecas --curva        # avaliação temporal
     mini-lcm avaliar-recomendacao --categoria bonecas --escolha --janela-dias 90   # escolher parâmetro
     mini-lcm graficos avaliacao/comparacao-gemma.txt   # NDCG por peso da imagem, por modelo
-    mini-lcm sinteticas enviar --simular   # buscas sintéticas para o fine-tuning: ver o pedido
-    mini-lcm sinteticas enviar             # envia o lote; depois: status, baixar
+    mini-lcm sinteticas gerar --simular    # buscas sintéticas para o fine-tuning: ver o pedido
+    mini-lcm sinteticas gerar              # uma chamada por produto (retoma de onde parou); depois: montar
     mini-lcm custos
     mini-lcm status
 
@@ -532,46 +532,66 @@ def cmd_sinteticas(cfg: Config, arm: Armazenamento, args) -> None:
     from collections import Counter
 
     from . import sinteticas as s
-    from .rotulagem_html import carregar_lote
 
     pasta = cfg.pasta_dados / "sinteticas"
-    estado_arq = pasta / "lote.json"
+    pasta.mkdir(parents=True, exist_ok=True)
+    estado_arq, respostas_arq = pasta / "lote.json", pasta / "respostas.json"
     itens = arm.obter_itens(sorted(i for c in cfg.categorias for i in arm.ids_categoria(c.slug)))
 
-    if args.acao == "enviar":
+    if args.acao in ("gerar", "enviar"):
         escolhidos = s.escolher_produtos(list(itens.values()), args.por_categoria, args.semente)
-        corpo = s.corpo_do_lote(escolhidos)
-        pasta.mkdir(parents=True, exist_ok=True)
         exemplo = pasta / "pedido-exemplo.txt"
         exemplo.write_text("\n\n========\n\n".join(s.prompt_do_produto(i) for i in escolhidos[:3]), encoding="utf-8")
-        tamanho = len(json.dumps(corpo).encode()) / 1e6
         geracoes = Counter(s.geracao_monster_high(i) for i in escolhidos)
         geracoes.pop(None, None)
-        print(f"{len(escolhidos)} produtos ({Counter(i.categoria for i in escolhidos)}), pedido de {tamanho:.1f} MB "
-              f"(limite 20 MB). Monster High com geração: {dict(geracoes)}. Três prompts de exemplo em {exemplo}")
+        print(f"{len(escolhidos)} produtos ({dict(Counter(i.categoria for i in escolhidos))}). "
+              f"Monster High com geração: {dict(geracoes)}. Três prompts de exemplo em {exemplo}")
         if args.simular:
             print("Simulação: nada enviado.")
             return
+        info = {"modelo": cfg.juiz.modelo, "ids": [i.id for i in escolhidos], "semente": args.semente}
+        if args.acao == "gerar":  # chamada direta, funciona no plano gratuito
+            ja = json.loads(respostas_arq.read_text(encoding="utf-8")) if respostas_arq.exists() else {}
+            estado_arq.write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
+
+            def salvar(r):
+                respostas_arq.write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
+
+            resps = s.gerar_direto(escolhidos, ja, cfg.juiz.api_key, cfg.juiz.modelo, pausa_s=args.pausa, salvar=salvar)
+            faltam = len(escolhidos) - sum(i.id in resps for i in escolhidos)
+            print(f"Respostas: {len(resps)}. " + ("Rode de novo para continuar." if faltam else
+                                                 "Completo. Agora: mini-lcm sinteticas montar"))
+            return
+        corpo = s.corpo_do_lote(escolhidos)
+        print(f"Pedido de {len(json.dumps(corpo).encode()) / 1e6:.1f} MB (limite 20 MB).")
         cliente = s.ClienteLote(cfg.juiz.api_key, cfg.juiz.modelo)
-        nome = cliente.enviar(corpo)
-        estado_arq.write_text(json.dumps({"nome": nome, "modelo": cfg.juiz.modelo, "ids": [i.id for i in escolhidos],
-                                          "semente": args.semente}, ensure_ascii=False), encoding="utf-8")
-        print(f"Lote enviado: {nome}. Acompanhe com: mini-lcm sinteticas status")
+        info["nome"] = cliente.enviar(corpo)
+        estado_arq.write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
+        print(f"Lote enviado: {info['nome']}. Acompanhe com: mini-lcm sinteticas status")
         return
 
     if not estado_arq.exists():
-        sys.exit("Nenhum lote enviado. Rode: mini-lcm sinteticas enviar")
+        sys.exit("Nada gerado ainda. Rode: mini-lcm sinteticas gerar")
     info = json.loads(estado_arq.read_text(encoding="utf-8"))
-    cliente = s.ClienteLote(cfg.juiz.api_key, info["modelo"])
-    lote = s.esperar(cliente, info["nome"]) if args.esperar else cliente.consultar(info["nome"])
-    estado = s.estado(lote)
-    print(f"{info['nome']}: {estado}")
-    if args.acao == "status" or not estado.endswith("SUCCEEDED"):
-        return
 
-    resps = s.respostas(lote)
-    (pasta / "respostas.json").write_text(json.dumps(resps, ensure_ascii=False), encoding="utf-8")
-    tok_in, tok_out = s.uso_de_tokens(lote)
+    if args.acao in ("status", "baixar"):
+        if "nome" not in info:
+            sys.exit("O último envio foi direto (gerar), não por lote: rode mini-lcm sinteticas montar")
+        cliente = s.ClienteLote(cfg.juiz.api_key, info["modelo"])
+        lote = s.esperar(cliente, info["nome"]) if args.esperar else cliente.consultar(info["nome"])
+        estado = s.estado(lote)
+        print(f"{info['nome']}: {estado}")
+        if args.acao == "status" or not estado.endswith("SUCCEEDED"):
+            return
+        respostas_arq.write_text(json.dumps(s.respostas(lote), ensure_ascii=False), encoding="utf-8")
+        tok_in, tok_out = s.uso_de_tokens(lote)
+        print(f"Tokens: {tok_in} de entrada, {tok_out} de saída")
+
+    # montar: respostas -> pares filtrados e separados
+    from .rotulagem_html import carregar_lote
+
+    resps = json.loads(respostas_arq.read_text(encoding="utf-8")) if respostas_arq.exists() else {}
+    resps = {k: v for k, v in resps.items() if k in set(info["ids"])}
     pares = s.montar_pares(resps, itens, semente=info["semente"], texto_item=cfg.texto_item)
     removidos = []
     if not args.sem_filtro:
@@ -581,7 +601,7 @@ def cmd_sinteticas(cfg: Config, arm: Armazenamento, args) -> None:
         pares, removidos = s.remover_vazamento(pares, gabarito, embedder, args.limiar)
     s.salvar_pares(pares, pasta / "pares.jsonl")
 
-    print(f"Respostas: {len(resps)} de {len(info['ids'])} produtos · tokens: {tok_in} de entrada, {tok_out} de saída")
+    print(f"Respostas: {len(resps)} de {len(info['ids'])} produtos")
     print(f"Pares: {len(pares)} · por conjunto: {dict(Counter(p.conjunto for p in pares))}")
     print(f"Por tipo: {dict(Counter(p.tipo for p in pares))} · por categoria: {dict(Counter(p.categoria for p in pares))}")
     print(f"Com geração de Monster High: {dict(Counter(p.geracao for p in pares if p.geracao))}")
@@ -764,8 +784,11 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--sem-perguntas", action="store_true", help="não imprime as perguntas de leitura")
     s.set_defaults(func=cmd_graficos, sem_armazenamento=True)
 
-    s = sub.add_parser("sinteticas", help="buscas sintéticas para o fine-tuning (API de lotes do Gemini)")
-    s.add_argument("acao", choices=["enviar", "status", "baixar"])
+    s = sub.add_parser("sinteticas", help="buscas sintéticas para o fine-tuning (Gemini)")
+    s.add_argument("acao", choices=["gerar", "montar", "enviar", "status", "baixar"],
+                   help="gerar: chamada direta (plano gratuito); montar: pares a partir das respostas; "
+                        "enviar/status/baixar: API de lotes (exige faturamento ativo)")
+    s.add_argument("--pausa", type=float, default=4.0, help="segundos entre chamadas no gerar")
     s.add_argument("--por-categoria", type=int, default=2000, help="produtos sorteados por categoria (enviar)")
     s.add_argument("--semente", type=int, default=0)
     s.add_argument("--simular", action="store_true", help="monta o pedido e mostra exemplos, sem enviar")

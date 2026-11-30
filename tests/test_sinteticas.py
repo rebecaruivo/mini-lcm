@@ -103,6 +103,10 @@ class _Sessao:
 
 
 class _Resp:
+    ok = True
+    status_code = 200
+    text = ""
+
     def __init__(self, dados):
         self.dados = dados
 
@@ -120,3 +124,41 @@ def test_cliente_envia_e_consulta():
     assert s.estado(c.consultar("batches/123")).endswith("SUCCEEDED")
     with pytest.raises(ValueError):
         s.ClienteLote("")
+
+
+def test_erro_da_api_mostra_a_mensagem():
+    class Erro(_Resp):
+        ok, status_code, text = False, 400, '{"error": {"message": "campo desconhecido"}}'
+
+    class Sessao(_Sessao):
+        def post(self, url, json, headers, timeout):
+            return Erro({})
+
+    with pytest.raises(RuntimeError, match="400.*campo desconhecido"):
+        s.ClienteLote("chave", sessao=Sessao()).enviar({})
+
+
+def test_gerar_direto_retoma_e_para_no_limite():
+    texto = json.dumps({"nome": "a b", "visual": None, "funcional": None, "intencao": None})
+
+    class Sessao:
+        def __init__(self, codigos):
+            self.codigos, self.chamadas = list(codigos), 0
+
+        def post(self, url, json, headers, timeout):
+            assert url.endswith(":generateContent") and "x-goog-api-key" in headers
+            self.chamadas += 1
+            codigo = self.codigos.pop(0) if self.codigos else 200
+            r = _Resp({"candidates": [{"content": {"parts": [{"text": texto}]}}]})
+            r.status_code, r.ok = codigo, codigo == 200
+            return r
+
+    itens = [_item(f"b{i}", f"Produto {i}") for i in range(3)]
+    salvos = []
+    sessao = Sessao([])
+    r = s.gerar_direto(itens, {"b0": "já"}, "chave", pausa_s=0, salvar=salvos.append, sessao=sessao, avisar=lambda m: None)
+    assert sessao.chamadas == 2 and r["b0"] == "já" and set(r) == {"b0", "b1", "b2"} and salvos
+    # 429 quatro vezes seguidas: para sem perder o que já tinha
+    r = s.gerar_direto(itens, {"b0": "já"}, "chave", pausa_s=0, sessao=Sessao([429] * 4), avisar=lambda m: None,
+                       espera_429_s=0)
+    assert r == {"b0": "já"}

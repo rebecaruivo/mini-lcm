@@ -432,7 +432,7 @@ rodada uma vez, com o valor escolhido. Tabelas em `resultados-recomendacao.md`.
 dataset da Amazon não tem buscas. Numa plataforma real, os pares viriam dos registros de busca
 (busca seguida de clique ou compra).
 
-**Decisão:** o Gemini (API de lotes, metade do preço) escreve 4 buscas em português para cada
+**Decisão:** o Gemini escreve 4 buscas em português para cada
 produto, uma por tipo do gabarito: nome, visual, funcional e intenção. 2.000 produtos por
 categoria; os Monster High com geração conhecida entram sempre. 10% dos produtos, com todas as
 suas buscas, ficam fora do treino para acompanhá-lo (conjunto de acompanhamento).
@@ -451,6 +451,10 @@ suas buscas, ficam fora do treino para acompanhá-lo (conjunto de acompanhamento
 - **Sem vazamento.** O Gemini nunca vê as consultas do gabarito; buscas sintéticas com
   similaridade de cosseno ≥ 0,85 com alguma delas são removidas.
 - **Temperatura 0,7** (o juiz usa 0): aqui se quer variedade, não a resposta mais provável.
+- **Chamada direta, uma por produto, com pausa.** A API de lotes custa metade do preço, mas
+  exige faturamento ativo (o plano gratuito responde 400 FAILED_PRECONDITION). As respostas são
+  salvas a cada 20 produtos, e a geração retoma de onde parou. O modo de lotes continua
+  disponível (`sinteticas enviar`).
 
 **Fora do escopo:** condição do produto (sem braço, pintura falhada, amarelado). Todos os
 produtos do catálogo são novos; buscas de condição exigiriam inventar defeitos.

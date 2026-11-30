@@ -20,8 +20,9 @@ Decisões (detalhes em docs/decisoes.md):
 - **Separação por produto:** uma fração dos produtos (com todas as suas buscas) fica fora
   do treino, para acompanhar o treino (`acompanhamento`). As consultas do gabarito
   continuam sendo os conjuntos de escolha e de conferência.
-- **API de lotes (Batch) do Gemini:** metade do preço da chamada normal, resposta em até
-  24 h (normalmente bem antes). Ninguém precisa da resposta na hora.
+- **Dois modos:** chamada direta, uma por produto, com pausa (funciona no plano gratuito e
+  retoma de onde parou), ou a API de lotes (metade do preço, resposta em até 24 h, mas exige
+  faturamento ativo: o plano gratuito responde 400 FAILED_PRECONDITION).
 
 A chave da API vai no cabeçalho `x-goog-api-key`, nunca na URL.
 """
@@ -46,6 +47,7 @@ log = logging.getLogger(__name__)
 
 API_LOTE = "https://generativelanguage.googleapis.com/v1beta/models/{modelo}:batchGenerateContent"
 API_STATUS = "https://generativelanguage.googleapis.com/v1beta/{nome}"
+API_DIRETA = "https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
 TIPOS = ("nome", "visual", "funcional", "intencao")
 GERACOES_MONSTER_HIGH = ((2010, 2015, "G1"), (2017, 2020, "G2"), (2022, 2100, "G3"))
 
@@ -131,20 +133,66 @@ def escolher_produtos(itens: list[Item], por_categoria: int, semente: int = 0) -
     return saida
 
 
+def requisicao(item: Item, temperatura: float = 0.7) -> dict:
+    """O pedido de um produto (o mesmo no lote e na chamada direta)."""
+    return {
+        "contents": [{"role": "user", "parts": [{"text": prompt_do_produto(item)}]}],
+        "generation_config": {"temperature": temperatura, "response_mime_type": "application/json",
+                              "response_schema": ESQUEMA},
+    }
+
+
+def gerar_direto(itens: list[Item], ja_feitas: dict[str, str], api_key: str, modelo: str = "gemini-3.5-flash-lite",
+                 pausa_s: float = 4.0, salvar=None, a_cada: int = 20, sessao: requests.Session | None = None,
+                 avisar=print, espera_429_s: float = 30) -> dict[str, str]:
+    """Uma chamada por produto, com pausa (o plano gratuito não aceita a API de lotes).
+
+    Retoma de onde parou: produtos em `ja_feitas` são pulados, e `salvar(respostas)` é
+    chamado a cada `a_cada` respostas, então Ctrl+C ou o limite diário não perdem nada.
+    Em 429 (limite por minuto) espera e tenta de novo; se continuar, para e avisa (pode ser
+    o limite diário: rode de novo depois).
+    """
+    if not api_key:
+        raise ValueError("GEMINI_API_KEY não definida no .env")
+    sessao = sessao or requests.Session()
+    respostas = dict(ja_feitas)
+    faltam = [i for i in itens if i.id not in respostas]
+    avisar(f"{len(respostas)} já feitos, {len(faltam)} faltam (~{len(faltam) * pausa_s / 3600:.1f} h com pausa de {pausa_s:g} s)")
+    url = API_DIRETA.format(modelo=modelo)
+    try:
+        for n, item in enumerate(faltam, 1):
+            for tentativa in range(4):
+                time.sleep(pausa_s if tentativa == 0 else espera_429_s * tentativa)
+                r = sessao.post(url, json=requisicao(item), headers={"x-goog-api-key": api_key}, timeout=60)
+                if r.status_code == 200:
+                    break
+                if r.status_code == 429 or r.status_code >= 500:
+                    avisar(f"Gemini respondeu {r.status_code}; nova tentativa em {espera_429_s * (tentativa + 1):g} s")
+                    continue
+                raise RuntimeError(f"API do Gemini respondeu {r.status_code}: {r.text[:2000]}")
+            else:
+                avisar("Limite de uso atingido (talvez o diário). O que foi feito está salvo; rode de novo mais tarde.")
+                break
+            try:
+                respostas[item.id] = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+            except (KeyError, IndexError):
+                log.warning("Sem texto para %s", item.id)
+            if salvar and n % a_cada == 0:
+                salvar(respostas)
+                avisar(f"{len(respostas)} de {len(itens)}")
+    finally:
+        if salvar:
+            salvar(respostas)
+    return respostas
+
+
 def corpo_do_lote(itens: list[Item], nome: str = "buscas-sinteticas", temperatura: float = 0.7) -> dict:
     """Pedido único com uma requisição por produto; a chave de cada uma é o id do produto.
 
     Temperatura 0,7 (e não 0, como no juiz): aqui queremos buscas variadas, não a resposta
     mais provável repetida para produtos parecidos.
     """
-    requisicoes = [{
-        "request": {
-            "contents": [{"role": "user", "parts": [{"text": prompt_do_produto(item)}]}],
-            "generation_config": {"temperature": temperatura, "response_mime_type": "application/json",
-                                  "response_schema": ESQUEMA},
-        },
-        "metadata": {"key": item.id},
-    } for item in itens]
+    requisicoes = [{"request": requisicao(item, temperatura), "metadata": {"key": item.id}} for item in itens]
     return {"batch": {"display_name": nome, "input_config": {"requests": {"requests": requisicoes}}}}
 
 
@@ -160,14 +208,21 @@ class ClienteLote:
     def _cabecalho(self) -> dict:
         return {"x-goog-api-key": self.api_key}
 
+    @staticmethod
+    def _conferir(r) -> None:
+        """Erro com a mensagem da API (o motivo de um 400 vem no corpo da resposta)."""
+        if getattr(r, "ok", True):
+            return
+        raise RuntimeError(f"API do Gemini respondeu {r.status_code}: {r.text[:2000]}")
+
     def enviar(self, corpo: dict) -> str:
         r = self.sessao.post(API_LOTE.format(modelo=self.modelo), json=corpo, headers=self._cabecalho(), timeout=300)
-        r.raise_for_status()
+        self._conferir(r)
         return r.json()["name"]  # ex.: "batches/123456"
 
     def consultar(self, nome: str) -> dict:
         r = self.sessao.get(API_STATUS.format(nome=nome), headers=self._cabecalho(), timeout=60)
-        r.raise_for_status()
+        self._conferir(r)
         return r.json()
 
 
