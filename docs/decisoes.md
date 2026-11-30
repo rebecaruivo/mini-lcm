@@ -426,6 +426,40 @@ rodada uma vez, com o valor escolhido. Tabelas em `resultados-recomendacao.md`.
 
 ---
 
+## 2026-11-29 · Dados do fine-tuning: buscas sintéticas geradas pelo Gemini
+
+**Situação:** o fine-tuning do modelo de embeddings precisa de pares (busca, produto certo). O
+dataset da Amazon não tem buscas. Numa plataforma real, os pares viriam dos registros de busca
+(busca seguida de clique ou compra).
+
+**Decisão:** o Gemini (API de lotes, metade do preço) escreve 4 buscas em português para cada
+produto, uma por tipo do gabarito: nome, visual, funcional e intenção. 2.000 produtos por
+categoria; os Monster High com geração conhecida entram sempre. 10% dos produtos, com todas as
+suas buscas, ficam fora do treino para acompanhá-lo (conjunto de acompanhamento).
+
+**Regras e motivos:**
+- **Não copiar o título.** Uma busca que só repete palavras do título não ensina nada: o modelo
+  pronto já a encontra. Essas buscas são descartadas no código, não só pedidas no prompt.
+- **Só o que está escrito.** O Gemini recebe título, loja, categoria e destaques, sem a foto, e
+  devolve null para um tipo sem informação. Uma característica inventada (uma cor que não
+  aparece) viraria uma associação falsa no modelo.
+- **Geração de Monster High calculada pela data de lançamento**, não pelo Gemini: 2010–2015 =
+  G1, 2017–2020 = G2, 2022 em diante = G3; 2016, ano de transição, fica sem. O título quase
+  nunca diz a geração, e colecionadores buscam por ela: é vocabulário do domínio que o modelo
+  pronto não conhece. O efeito será medido com buscas de geração do conjunto de acompanhamento
+  (fração do top 10 com lançamento na geração buscada).
+- **Sem vazamento.** O Gemini nunca vê as consultas do gabarito; buscas sintéticas com
+  similaridade de cosseno ≥ 0,85 com alguma delas são removidas.
+- **Temperatura 0,7** (o juiz usa 0): aqui se quer variedade, não a resposta mais provável.
+
+**Fora do escopo:** condição do produto (sem braço, pintura falhada, amarelado). Todos os
+produtos do catálogo são novos; buscas de condição exigiriam inventar defeitos.
+
+**Limitação:** o modelo pode aprender o jeito de escrever do Gemini, e não o de pessoas. Por
+isso a avaliação final usa as consultas do gabarito, escritas à mão.
+
+---
+
 ## 2026-11-29 · EmbeddingGemma 2 nos dois canais, com peso da imagem abaixo de 1
 
 **Decisão:** `EMBEDDER=gemma2` vira o padrão: o EmbeddingGemma 2 codifica títulos e fotos.

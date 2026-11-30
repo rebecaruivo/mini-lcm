@@ -95,6 +95,17 @@ def texto_do_item(item: Item, modo: str = "completo", max_palavras: int = MAX_PA
     return " ".join(palavras[:max_palavras])
 
 
+def documento_gemma(item: Item, texto_item: str = "titulo") -> str:
+    """Texto do produto no formato que o EmbeddingGemma 2 espera: "title: ... | text: ...".
+
+    Também é o lado "produto" dos pares do fine-tuning: o treino precisa ver o produto
+    exatamente como ele é codificado na busca.
+    """
+    completo = texto_do_item(item, texto_item, ClipComE5.MAX_PALAVRAS)
+    resto = completo[len(item.titulo):].lstrip(" .") if completo.startswith(item.titulo) else completo
+    return f"title: {item.titulo} | text: {resto or 'none'}"
+
+
 def normalizar_linhas(m: np.ndarray) -> np.ndarray:
     normas = np.linalg.norm(m, axis=1, keepdims=True)
     normas[normas == 0] = 1.0
@@ -297,9 +308,11 @@ class EmbeddingGemma2(ClipLocal):
         return self._codificar([texto], RegistroCusto(etapa="_", modelo=self.nome), "_", prompt_name="SearchQuery")[0]
 
     def texto_do_produto(self, item: Item) -> str:
-        completo = texto_do_item(item, self.texto_item, ClipComE5.MAX_PALAVRAS)
-        resto = completo[len(item.titulo):].lstrip(" .") if completo.startswith(item.titulo) else completo
-        return f"title: {item.titulo} | text: {resto or 'none'}"
+        return documento_gemma(item, self.texto_item)
+
+    def consultas(self, textos: list[str]) -> np.ndarray:
+        """Várias consultas de uma vez (mais rápido que uma a uma)."""
+        return self._codificar(textos, RegistroCusto(etapa="_", modelo=self.nome), "_", prompt_name="SearchQuery")
 
     def textos_itens(self, itens: list[Item], registro: RegistroCusto | None = None) -> np.ndarray:
         return self._codificar([self.texto_do_produto(i) for i in itens], registro, "embeddings:texto")

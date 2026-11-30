@@ -27,6 +27,8 @@
     mini-lcm avaliar-recomendacao --categoria bonecas --curva        # avaliação temporal
     mini-lcm avaliar-recomendacao --categoria bonecas --escolha --janela-dias 90   # escolher parâmetro
     mini-lcm graficos avaliacao/comparacao-gemma.txt   # NDCG por peso da imagem, por modelo
+    mini-lcm sinteticas enviar --simular   # buscas sintéticas para o fine-tuning: ver o pedido
+    mini-lcm sinteticas enviar             # envia o lote; depois: status, baixar
     mini-lcm custos
     mini-lcm status
 
@@ -526,6 +528,72 @@ def _chave_sem_carregar(cfg: Config, canal: str) -> str:
     return f"{EmbeddingGemma2.NOME_G}@{modo}"
 
 
+def cmd_sinteticas(cfg: Config, arm: Armazenamento, args) -> None:
+    from collections import Counter
+
+    from . import sinteticas as s
+    from .rotulagem_html import carregar_lote
+
+    pasta = cfg.pasta_dados / "sinteticas"
+    estado_arq = pasta / "lote.json"
+    itens = arm.obter_itens(sorted(i for c in cfg.categorias for i in arm.ids_categoria(c.slug)))
+
+    if args.acao == "enviar":
+        escolhidos = s.escolher_produtos(list(itens.values()), args.por_categoria, args.semente)
+        corpo = s.corpo_do_lote(escolhidos)
+        pasta.mkdir(parents=True, exist_ok=True)
+        exemplo = pasta / "pedido-exemplo.txt"
+        exemplo.write_text("\n\n========\n\n".join(s.prompt_do_produto(i) for i in escolhidos[:3]), encoding="utf-8")
+        tamanho = len(json.dumps(corpo).encode()) / 1e6
+        geracoes = Counter(s.geracao_monster_high(i) for i in escolhidos)
+        geracoes.pop(None, None)
+        print(f"{len(escolhidos)} produtos ({Counter(i.categoria for i in escolhidos)}), pedido de {tamanho:.1f} MB "
+              f"(limite 20 MB). Monster High com geração: {dict(geracoes)}. Três prompts de exemplo em {exemplo}")
+        if args.simular:
+            print("Simulação: nada enviado.")
+            return
+        cliente = s.ClienteLote(cfg.juiz.api_key, cfg.juiz.modelo)
+        nome = cliente.enviar(corpo)
+        estado_arq.write_text(json.dumps({"nome": nome, "modelo": cfg.juiz.modelo, "ids": [i.id for i in escolhidos],
+                                          "semente": args.semente}, ensure_ascii=False), encoding="utf-8")
+        print(f"Lote enviado: {nome}. Acompanhe com: mini-lcm sinteticas status")
+        return
+
+    if not estado_arq.exists():
+        sys.exit("Nenhum lote enviado. Rode: mini-lcm sinteticas enviar")
+    info = json.loads(estado_arq.read_text(encoding="utf-8"))
+    cliente = s.ClienteLote(cfg.juiz.api_key, info["modelo"])
+    lote = s.esperar(cliente, info["nome"]) if args.esperar else cliente.consultar(info["nome"])
+    estado = s.estado(lote)
+    print(f"{info['nome']}: {estado}")
+    if args.acao == "status" or not estado.endswith("SUCCEEDED"):
+        return
+
+    resps = s.respostas(lote)
+    (pasta / "respostas.json").write_text(json.dumps(resps, ensure_ascii=False), encoding="utf-8")
+    tok_in, tok_out = s.uso_de_tokens(lote)
+    pares = s.montar_pares(resps, itens, semente=info["semente"], texto_item=cfg.texto_item)
+    removidos = []
+    if not args.sem_filtro:
+        gabarito = [c["texto"] for lote_yaml in ("consultas-escolha", "consultas-conferencia")
+                    for c in carregar_lote(cfg.pasta_avaliacao / f"{lote_yaml}.yaml")]
+        embedder = criar_embedder(cfg.embedder, cfg.texto_item)
+        pares, removidos = s.remover_vazamento(pares, gabarito, embedder, args.limiar)
+    s.salvar_pares(pares, pasta / "pares.jsonl")
+
+    print(f"Respostas: {len(resps)} de {len(info['ids'])} produtos · tokens: {tok_in} de entrada, {tok_out} de saída")
+    print(f"Pares: {len(pares)} · por conjunto: {dict(Counter(p.conjunto for p in pares))}")
+    print(f"Por tipo: {dict(Counter(p.tipo for p in pares))} · por categoria: {dict(Counter(p.categoria for p in pares))}")
+    print(f"Com geração de Monster High: {dict(Counter(p.geracao for p in pares if p.geracao))}")
+    print(f"Removidos por parecerem com o gabarito (cosseno >= {args.limiar}): {len(removidos)}")
+    for busca, consulta, sim in removidos[:10]:
+        print(f"  {sim:.2f}  \"{busca}\"  ~  \"{consulta}\"")
+    print("Amostra:")
+    for p in random.Random(0).sample(pares, min(8, len(pares))):
+        print(f"  [{p.tipo}] {p.consulta}  →  {itens[p.item_id].titulo[:70]}")
+    print(f"Arquivo para o treino: {pasta / 'pares.jsonl'}")
+
+
 def cmd_custos(cfg: Config, arm: Armazenamento, args) -> None:
     linhas = resumir(arm.custos())
     if not linhas:
@@ -695,6 +763,16 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--png", help="pasta para salvar um PNG por gráfico (exige o extra graficos)")
     s.add_argument("--sem-perguntas", action="store_true", help="não imprime as perguntas de leitura")
     s.set_defaults(func=cmd_graficos, sem_armazenamento=True)
+
+    s = sub.add_parser("sinteticas", help="buscas sintéticas para o fine-tuning (API de lotes do Gemini)")
+    s.add_argument("acao", choices=["enviar", "status", "baixar"])
+    s.add_argument("--por-categoria", type=int, default=2000, help="produtos sorteados por categoria (enviar)")
+    s.add_argument("--semente", type=int, default=0)
+    s.add_argument("--simular", action="store_true", help="monta o pedido e mostra exemplos, sem enviar")
+    s.add_argument("--esperar", action="store_true", help="consulta a cada minuto até o lote terminar")
+    s.add_argument("--sem-filtro", action="store_true", help="não remove buscas parecidas com o gabarito")
+    s.add_argument("--limiar", type=float, default=0.85, help="similaridade a partir da qual a busca é removida")
+    s.set_defaults(func=cmd_sinteticas)
 
     sub.add_parser("custos", help="tempo e custo por etapa").set_defaults(func=cmd_custos)
     sub.add_parser("status", help="quantos itens e vetores existem").set_defaults(func=cmd_status)

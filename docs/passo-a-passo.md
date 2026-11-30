@@ -304,5 +304,19 @@ instruções de "push an existing repository". O `.env` e a pasta `dados/` não
 sobem (estão no `.gitignore`). O gabarito (`avaliacao/gabarito.json`) sobe, e
 é bom que suba: mostra o trabalho de avaliação.
 
+## 15. Fine-tuning do EmbeddingGemma 2: buscas sintéticas
+O fine-tuning precisa de pares (busca, produto certo). O Gemini escreve 4 buscas por produto
+(nome, visual, funcional, intenção) pela API de lotes, que custa metade do preço. Decisões em
+`docs/decisoes.md`.
+```bash
+mini-lcm sinteticas enviar --simular     # monta o pedido; 3 prompts de exemplo em dados/sinteticas/pedido-exemplo.txt
+mini-lcm sinteticas enviar               # envia o lote (2.000 produtos por categoria)
+mini-lcm sinteticas status               # PENDING/RUNNING/SUCCEEDED (pode levar de minutos a horas)
+mini-lcm sinteticas baixar --esperar     # espera terminar, monta os pares e remove os parecidos com o gabarito
+```
+Saída: `dados/sinteticas/pares.jsonl` (fora do git), com a busca, o produto no formato do
+modelo, o tipo e o conjunto (treino ou acompanhamento). O `baixar` mostra uma amostra: leia
+antes de treinar.
+
 ## Se algo der errado
 Rode o comando com `-v` (ex.: `mini-lcm -v importar`) e me mande a saída.
