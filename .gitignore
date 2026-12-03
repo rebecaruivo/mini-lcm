@@ -11,6 +11,9 @@ __pycache__/
 .venv/
 *.egg-info/
 .pytest_cache/
+
+# Configurações locais do editor
+.vscode/
 avaliacao/*.tmp
 # página de rotulagem gerada (refeita a qualquer momento a partir de consultas-escolha.yaml e consultas-conferencia.yaml)
 avaliacao/rotular*.html

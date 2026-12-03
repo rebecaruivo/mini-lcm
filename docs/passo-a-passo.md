@@ -235,15 +235,15 @@ EMBEDDER=gemma2 TEXTO_ITEM=titulo mini-lcm julgar --lote avaliacao/consultas-con
 for e in gemma2 clip+gemma2; do for l in consultas-escolha consultas-conferencia; do
   echo "### EMBEDDER=$e · consultas=$l"
   EMBEDDER=$e TEXTO_ITEM=titulo mini-lcm avaliar --lote avaliacao/$l.yaml --pesos 0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,1 --fonte ia
-done; done 2>&1 | tee avaliacao/comparacao-gemma.txt
+done; done 2>&1 | tee avaliacao/resultados/comparacao-gemma.txt
 ```
 
 Gráficos da comparação (NDCG@10 por peso da imagem, um por categoria e conjunto de consultas):
 ```bash
-mini-lcm graficos avaliacao/comparacao-gemma.txt                  # barras no terminal + perguntas de leitura
-mini-lcm graficos avaliacao/comparacao-gemma.txt --metrica recall
+mini-lcm graficos avaliacao/resultados/comparacao-gemma.txt                  # barras no terminal + perguntas de leitura
+mini-lcm graficos avaliacao/resultados/comparacao-gemma.txt --metrica recall
 pip install -e ".[graficos]"                                      # uma vez, para os PNGs
-mini-lcm graficos avaliacao/comparacao-gemma.txt --png docs/graficos
+mini-lcm graficos avaliacao/resultados/comparacao-gemma.txt --png docs/graficos
 ```
 Sem arquivo, direto de um comando: `... | mini-lcm graficos -`.
 

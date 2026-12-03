@@ -209,25 +209,30 @@ O teste do Postgres usa um banco de teste, que ele apaga:
 ## Estrutura
 
 ```text
-mini_lcm/
-  amazon.py                  importação (centrada em usuários, catálogo completo, datas)
-  embeddings.py, indexacao.py  vetores de texto (EmbeddingGemma 2, e5 ou CLIP) e de imagem (CLIP)
-  armazenamento.py           arquivos locais ou pgvector, mesma interface
-  busca.py                   busca por canal, filtros e fusão RRF
-  perfil.py, recomendacao.py perfis, oito métodos de recomendação, explicações
-  avaliacao.py               métricas de busca (recall, MRR, NDCG) e pooling
-  avaliacao_recomendacao.py  cortes por data, escolha e conferência, bootstrap
-  sondagem.py                teste rápido de variantes de embedding, sem rótulos
-  juiz.py, calibracao.py     juiz de IA, kappa, amostras de calibração e auditoria
-  rotulagem_html.py          página de rotulagem com fotos
-  graficos.py                gráficos das grades de peso (terminal ou PNG)
-  sinteticas.py              buscas sintéticas para o fine-tuning (API de lotes do Gemini)
-  custo.py, cli.py, config.py  medição de custo, linha de comando, configuração
-avaliacao/                   rubrica, consultas e gabarito (notas humanas e da IA)
-notebooks/                   tarefas que precisam de GPU (Google Colab)
-scripts/                     download dos dados e análises avulsas
-docs/                        decisões, resultados e passo a passo
-categorias.yaml              categorias, filtros e parâmetros escolhidos no conjunto de escolha
+mini_lcm/                      o pacote (instalado com pip install -e .)
+  cli.py, config.py            linha de comando e configuração (.env, categorias.yaml)
+  modelos.py                   tipos de dados: produto, avaliação, filtros
+  amazon.py                    importação (centrada em usuários, catálogo completo, datas)
+  armazenamento.py, migracao.py  arquivos locais ou Postgres + pgvector, mesma interface
+  embeddings.py, indexacao.py  vetores de texto e de imagem (EmbeddingGemma 2, e5 ou CLIP)
+  busca.py                     busca por canal, filtros e fusão RRF
+  perfil.py, recomendacao.py   perfis e oito métodos de recomendação, com explicações
+  avaliacao.py                 métricas de busca (recall, MRR, NDCG), pooling, comparação pareada
+  avaliacao_recomendacao.py    cortes por data, escolha e conferência, bootstrap
+  juiz.py, calibracao.py       juiz de IA, kappa, amostras de calibração e auditoria
+  rotulagem_html.py            página de rotulagem com fotos
+  sondagem.py, graficos.py     teste rápido sem rótulos; gráficos das grades de peso
+  sinteticas.py                buscas sintéticas para o fine-tuning (Gemini)
+  custo.py                     tempo, tokens e custo por etapa
+tests/                         testes (pytest), sem rede e sem modelos
+avaliacao/                     consultas de escolha e de conferência, rubrica, gabarito
+  resultados/                  saídas das comparações (grades de peso, log do juiz)
+docs/                          decisões, resultados, guia da fase 2 e passo a passo
+notebooks/                     tarefas que precisam de GPU (Google Colab)
+scripts/                       download dos dados e análises avulsas
+sql/                           esquema do Postgres (rodar em ordem)
+categorias.yaml                categorias, filtros e parâmetros escolhidos no conjunto de escolha
+dados/                         (fora do git) produtos, avaliações, vetores, buscas sintéticas
 ```
 
 ## Limitações

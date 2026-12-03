@@ -228,8 +228,8 @@ mesmo gabarito. O `julgar` das buscas com as fotos do Gemma acrescentou produtos
 então os dois sistemas foram medidos de novo (os números do CLIP + Gemma mudam em relação à
 seção anterior).
 
-NDCG@10 por peso da imagem (`avaliacao/comparacao-gemma.txt`; gráfico: `mini-lcm graficos
-avaliacao/comparacao-gemma.txt`):
+NDCG@10 por peso da imagem (`avaliacao/resultados/comparacao-gemma.txt`; gráfico: `mini-lcm graficos
+avaliacao/resultados/comparacao-gemma.txt`):
 
 | Peso | bonecas, Gemma | bonecas, CLIP + Gemma | placas, Gemma | placas, CLIP + Gemma |
 |---|---|---|---|---|

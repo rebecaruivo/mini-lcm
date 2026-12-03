@@ -26,7 +26,7 @@
     mini-lcm importar-notas ~/Downloads/notas-rotulagem.json
     mini-lcm avaliar-recomendacao --categoria bonecas --curva        # avaliação temporal
     mini-lcm avaliar-recomendacao --categoria bonecas --escolha --janela-dias 90   # escolher parâmetro
-    mini-lcm graficos avaliacao/comparacao-gemma.txt   # NDCG por peso da imagem, por modelo
+    mini-lcm graficos avaliacao/resultados/comparacao-gemma.txt   # NDCG por peso da imagem, por modelo
     mini-lcm sinteticas gerar --simular    # buscas sintéticas para o fine-tuning: ver o pedido
     mini-lcm sinteticas gerar              # uma chamada por produto (retoma de onde parou); depois: montar
     mini-lcm custos
