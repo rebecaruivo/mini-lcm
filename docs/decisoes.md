@@ -426,6 +426,29 @@ rodada uma vez, com o valor escolhido. Tabelas em `resultados-recomendacao.md`.
 
 ---
 
+## 2026-12-03 · Fine-tuning na GPU local
+
+**Decisão:** o treino roda numa RTX 5060 Ti de 16 GB (WSL), pelo comando `mini-lcm treinar`,
+em vez de um notebook no Colab. O código do treino fica versionado no pacote (`mini_lcm/treino.py`),
+e o modelo ajustado fica em `dados/modelos/` (fora do git).
+
+**Configuração e motivos:**
+- **Perda:** MultipleNegativesRankingLoss (os produtos das outras buscas do lote são os
+  negativos). **Lote sem produto repetido** (`NO_DUPLICATES`): duas buscas do mesmo produto no
+  mesmo lote seriam um exemplo contraditório.
+- **Taxa de aprendizado 2e-5 com aquecimento de 10%**, 2 épocas: ajuste fino de um modelo que
+  já é bom; passos grandes causariam esquecimento.
+- **Codificador de imagem congelado.** O transformer é compartilhado entre texto e imagem, então
+  os vetores das fotos são recalculados com o modelo ajustado antes da medição; na GPU local
+  isso leva minutos.
+- **bf16 (precisão mista)** quando a GPU suporta: menos memória e mais velocidade.
+- **Acompanhamento a cada época** com as buscas sintéticas separadas, contra todos os produtos
+  dos pares; a decisão final usa o gabarito (escolha e conferência).
+- **Vetores do modelo ajustado com chave própria** (`GEMMA_MODELO`): o original continua
+  disponível para a comparação antes/depois.
+
+---
+
 ## 2026-11-29 · Dados do fine-tuning: buscas sintéticas geradas pelo Gemini
 
 **Situação:** o fine-tuning do modelo de embeddings precisa de pares (busca, produto certo). O

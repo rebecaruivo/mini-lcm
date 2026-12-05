@@ -29,6 +29,7 @@
     mini-lcm graficos avaliacao/resultados/comparacao-gemma.txt   # NDCG por peso da imagem, por modelo
     mini-lcm sinteticas gerar --simular    # buscas sintéticas para o fine-tuning: ver o pedido
     mini-lcm sinteticas gerar              # uma chamada por produto (retoma de onde parou); depois: montar
+    mini-lcm treinar --epocas 2 --lote 64   # fine-tuning na GPU local; depois GEMMA_MODELO=dados/modelos/gemma-ajustado
     mini-lcm custos
     mini-lcm status
 
@@ -614,6 +615,16 @@ def cmd_sinteticas(cfg: Config, arm: Armazenamento, args) -> None:
     print(f"Arquivo para o treino: {pasta / 'pares.jsonl'}")
 
 
+def cmd_treinar(cfg: Config, arm: Armazenamento, args) -> None:
+    from .treino import treinar
+
+    pares = Path(args.pares) if args.pares else cfg.pasta_dados / "sinteticas" / "pares.jsonl"
+    if not pares.exists():
+        sys.exit(f"Arquivo de pares não encontrado: {pares}. Rode antes: mini-lcm sinteticas montar")
+    saida = Path(args.saida) if args.saida else cfg.pasta_dados / "modelos" / "gemma-ajustado"
+    treinar(pares, saida, epocas=args.epocas, taxa=args.taxa, lote=args.lote, semente=args.semente)
+
+
 def cmd_custos(cfg: Config, arm: Armazenamento, args) -> None:
     linhas = resumir(arm.custos())
     if not linhas:
@@ -796,6 +807,15 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--sem-filtro", action="store_true", help="não remove buscas parecidas com o gabarito")
     s.add_argument("--limiar", type=float, default=0.85, help="similaridade a partir da qual a busca é removida")
     s.set_defaults(func=cmd_sinteticas)
+
+    s = sub.add_parser("treinar", help="fine-tuning do EmbeddingGemma 2 com as buscas sintéticas (GPU)")
+    s.add_argument("--pares", help="padrão: dados/sinteticas/pares.jsonl")
+    s.add_argument("--saida", help="pasta do modelo ajustado (padrão: dados/modelos/gemma-ajustado)")
+    s.add_argument("--epocas", type=int, default=2)
+    s.add_argument("--taxa", type=float, default=2e-5, help="taxa de aprendizado")
+    s.add_argument("--lote", type=int, default=64, help="pares por lote (mais = mais negativos; limite: memória da GPU)")
+    s.add_argument("--semente", type=int, default=0)
+    s.set_defaults(func=cmd_treinar, sem_armazenamento=False)
 
     sub.add_parser("custos", help="tempo e custo por etapa").set_defaults(func=cmd_custos)
     sub.add_parser("status", help="quantos itens e vetores existem").set_defaults(func=cmd_status)

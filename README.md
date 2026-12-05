@@ -222,7 +222,7 @@ mini_lcm/                      o pacote (instalado com pip install -e .)
   juiz.py, calibracao.py       juiz de IA, kappa, amostras de calibração e auditoria
   rotulagem_html.py            página de rotulagem com fotos
   sondagem.py, graficos.py     teste rápido sem rótulos; gráficos das grades de peso
-  sinteticas.py                buscas sintéticas para o fine-tuning (Gemini)
+  sinteticas.py, treino.py     buscas sintéticas (Gemini) e fine-tuning na GPU
   custo.py                     tempo, tokens e custo por etapa
 tests/                         testes (pytest), sem rede e sem modelos
 avaliacao/                     consultas de escolha e de conferência, rubrica, gabarito

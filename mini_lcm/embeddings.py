@@ -25,6 +25,7 @@ from __future__ import annotations
 import hashlib
 import io
 import logging
+import os
 import re
 from concurrent.futures import ThreadPoolExecutor
 from typing import Protocol
@@ -268,9 +269,15 @@ class EmbeddingGemma2(ClipLocal):
     NOME_G = "embeddinggemma-2"
 
     def __init__(self, texto_item: str = "titulo", lote: int = 16, timeout_foto_s: float = 15,
-                 downloads_paralelos: int = 8):
+                 downloads_paralelos: int = 8, modelo: str | None = None):
         if texto_item not in MODOS_TEXTO:
             raise ValueError(f"TEXTO_ITEM deve ser um de {MODOS_TEXTO}")
+        # Modelo ajustado (fine-tuning): GEMMA_MODELO=dados/modelos/<nome> no .env ou na frente do
+        # comando. Os vetores dele ganham chave própria e não sobrescrevem os do modelo original.
+        modelo = modelo or os.getenv("GEMMA_MODELO") or self.MODELO
+        if modelo != self.MODELO:
+            self.MODELO = modelo
+            self.NOME_G = f"{EmbeddingGemma2.NOME_G}-{Path(modelo).name}"
         try:
             from sentence_transformers import SentenceTransformer
         except ImportError as e:

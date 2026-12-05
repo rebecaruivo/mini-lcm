@@ -320,5 +320,36 @@ Saída: `dados/sinteticas/pares.jsonl` (fora do git), com a busca, o produto no 
 modelo, o tipo e o conjunto (treino ou acompanhamento). O `montar` mostra uma amostra: leia
 antes de treinar.
 
+## 16. Fine-tuning na GPU local
+**Preparar a GPU (uma vez).** No WSL, a GPU vem do driver da NVIDIA instalado no Windows;
+não se instala driver dentro do Linux. Placas da série RTX 50 (Blackwell) exigem um PyTorch
+compilado com CUDA 12.8 ou mais novo.
+```bash
+nvidia-smi                                   # deve mostrar a placa; se falhar, atualize o driver no Windows
+pip install --upgrade torch torchvision --index-url https://download.pytorch.org/whl/cu128
+pip install -e ".[gemma,treino,dev]"
+python scripts/conferir_gpu.py               # PyTorch, arquitetura, memória, bf16 e um teste de conta
+```
+Se o `pip` não achar o PyTorch para a versão do Python da `.venv`, recrie a `.venv` com o
+Python 3.12 (`python3.12 -m venv .venv`) e repita.
+
+**Treinar** (precisa de `dados/sinteticas/pares.jsonl`, seção 15):
+```bash
+mini-lcm treinar --epocas 2 --lote 64        # salva em dados/modelos/gemma-ajustado (fora do git)
+```
+Mostra o acompanhamento (NDCG@10 e recall@10 das buscas separadas) antes e depois. Se faltar
+memória (`CUDA out of memory`), use `--lote 32`.
+
+**Recalcular os vetores com o modelo ajustado e medir com o gabarito.** O transformer é
+compartilhado entre texto e imagem: as fotos também precisam ser recalculadas. Os vetores do
+modelo ajustado ganham chave própria; os do original continuam guardados.
+```bash
+export GEMMA_MODELO=dados/modelos/gemma-ajustado
+mini-lcm indexar                             # títulos e fotos com o modelo ajustado
+mini-lcm julgar --lote avaliacao/consultas-escolha.yaml --profundidade 10
+mini-lcm avaliar --lote avaliacao/consultas-escolha.yaml --fonte ia --pesos 0,0.3,0.5,0.7
+unset GEMMA_MODELO                           # volta ao modelo original
+```
+
 ## Se algo der errado
 Rode o comando com `-v` (ex.: `mini-lcm -v importar`) e me mande a saída.
