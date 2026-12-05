@@ -141,6 +141,8 @@ def treinar(caminho_pares: Path, saida: Path, epocas: int = 1, taxa: float = 2e-
         prompts={"anchor": prompt_consulta},
         eval_strategy="epoch" if avaliador else "no",
         save_strategy="epoch",
+        save_only_model=True,  # sem o estado do otimizador: ~1,8 GB por época em vez de ~5 GB
+        save_total_limit=3,
         logging_steps=20,
         seed=semente,
         report_to="none",
