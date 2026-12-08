@@ -17,3 +17,8 @@ __pycache__/
 avaliacao/*.tmp
 # página de rotulagem gerada (refeita a qualquer momento a partir de consultas-escolha.yaml e consultas-conferencia.yaml)
 avaliacao/rotular*.html
+
+# Node.js (o projeto não usa; evita listar instalações feitas por engano nesta pasta)
+node_modules/
+package.json
+package-lock.json
