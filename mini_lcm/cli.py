@@ -558,7 +558,12 @@ def cmd_sinteticas(cfg: Config, arm: Armazenamento, args) -> None:
             def salvar(r):
                 respostas_arq.write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
 
-            resps = s.gerar_direto(escolhidos, ja, cfg.juiz.api_key, cfg.juiz.modelo, pausa_s=args.pausa, salvar=salvar)
+            if args.motor == "ollama":
+                resps = s.gerar_direto(escolhidos, ja, "", args.modelo_local, pausa_s=0, salvar=salvar,
+                                       motor="ollama", url_ollama=args.url_ollama)
+            else:
+                resps = s.gerar_direto(escolhidos, ja, cfg.juiz.api_key, cfg.juiz.modelo, pausa_s=args.pausa,
+                                       salvar=salvar)
             faltam = len(escolhidos) - sum(i.id in resps for i in escolhidos)
             print(f"Respostas: {len(resps)}. " + ("Rode de novo para continuar." if faltam else
                                                  "Completo. Agora: mini-lcm sinteticas montar"))
@@ -799,7 +804,11 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("acao", choices=["gerar", "montar", "enviar", "status", "baixar"],
                    help="gerar: chamada direta (plano gratuito); montar: pares a partir das respostas; "
                         "enviar/status/baixar: API de lotes (exige faturamento ativo)")
-    s.add_argument("--pausa", type=float, default=4.0, help="segundos entre chamadas no gerar")
+    s.add_argument("--pausa", type=float, default=4.0, help="segundos entre chamadas no gerar (Gemini)")
+    s.add_argument("--motor", choices=["gemini", "ollama"], default="gemini",
+                   help="gerar com o Gemini (API) ou com um modelo aberto local pelo Ollama (GPU, sem limite diário)")
+    s.add_argument("--modelo-local", default="gemma3:12b", help="modelo do Ollama (motor ollama)")
+    s.add_argument("--url-ollama", default="http://localhost:11434")
     s.add_argument("--por-categoria", type=int, default=2000, help="produtos sorteados por categoria (enviar)")
     s.add_argument("--semente", type=int, default=0)
     s.add_argument("--simular", action="store_true", help="monta o pedido e mostra exemplos, sem enviar")

@@ -478,6 +478,12 @@ suas buscas, ficam fora do treino para acompanhá-lo (conjunto de acompanhamento
   exige faturamento ativo (o plano gratuito responde 400 FAILED_PRECONDITION). As respostas são
   salvas a cada 20 produtos, e a geração retoma de onde parou. O modo de lotes continua
   disponível (`sinteticas enviar`).
+- **Modelo aberto local quando o limite diário acaba.** No plano gratuito, a cota diária de
+  chamadas acabou depois de cerca de 90 produtos (as cotas são por projeto e voltam à
+  meia-noite do horário do Pacífico). Para 4.000 produtos, a geração continua com um modelo
+  aberto na GPU local, pelo Ollama (`--motor ollama`, padrão `gemma3:12b`), com o mesmo prompt
+  e o mesmo esquema de resposta. As ~90 primeiras respostas vêm do Gemini; o resto, do modelo
+  local. A amostra é lida antes do treino, como antes.
 
 **Fora do escopo:** condição do produto (sem braço, pintura falhada, amarelado). Todos os
 produtos do catálogo são novos; buscas de condição exigiriam inventar defeitos.

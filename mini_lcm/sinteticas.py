@@ -142,39 +142,60 @@ def requisicao(item: Item, temperatura: float = 0.7) -> dict:
     }
 
 
+ESQUEMA_JSON = {  # o mesmo esquema, no formato JSON Schema que o Ollama aceita
+    "type": "object",
+    "properties": {t: {"type": ["string", "null"]} for t in TIPOS},
+    "required": list(TIPOS),
+}
+
+
+def corpo_ollama(item: Item, modelo: str, temperatura: float = 0.7) -> dict:
+    return {"model": modelo, "messages": [{"role": "user", "content": prompt_do_produto(item)}],
+            "format": ESQUEMA_JSON, "stream": False, "options": {"temperature": temperatura}}
+
+
 def gerar_direto(itens: list[Item], ja_feitas: dict[str, str], api_key: str, modelo: str = "gemini-3.5-flash-lite",
                  pausa_s: float = 4.0, salvar=None, a_cada: int = 20, sessao: requests.Session | None = None,
-                 avisar=print, espera_429_s: float = 30) -> dict[str, str]:
+                 avisar=print, espera_429_s: float = 30, motor: str = "gemini",
+                 url_ollama: str = "http://localhost:11434") -> dict[str, str]:
     """Uma chamada por produto, com pausa (o plano gratuito não aceita a API de lotes).
 
     Retoma de onde parou: produtos em `ja_feitas` são pulados, e `salvar(respostas)` é
     chamado a cada `a_cada` respostas, então Ctrl+C ou o limite diário não perdem nada.
     Em 429 (limite por minuto) espera e tenta de novo; se continuar, para e avisa (pode ser
     o limite diário: rode de novo depois).
+
+    Motor "ollama": um modelo aberto rodando na própria máquina (GPU), sem limite de uso nem
+    custo por chamada; o prompt e o esquema da resposta são os mesmos.
     """
-    if not api_key:
+    if motor == "gemini" and not api_key:
         raise ValueError("GEMINI_API_KEY não definida no .env")
     sessao = sessao or requests.Session()
     respostas = dict(ja_feitas)
     faltam = [i for i in itens if i.id not in respostas]
     avisar(f"{len(respostas)} já feitos, {len(faltam)} faltam (~{len(faltam) * pausa_s / 3600:.1f} h com pausa de {pausa_s:g} s)")
-    url = API_DIRETA.format(modelo=modelo)
+    url = API_DIRETA.format(modelo=modelo) if motor == "gemini" else f"{url_ollama.rstrip('/')}/api/chat"
     try:
         for n, item in enumerate(faltam, 1):
             for tentativa in range(4):
                 time.sleep(pausa_s if tentativa == 0 else espera_429_s * tentativa)
-                r = sessao.post(url, json=requisicao(item), headers={"x-goog-api-key": api_key}, timeout=60)
+                if motor == "gemini":
+                    r = sessao.post(url, json=requisicao(item), headers={"x-goog-api-key": api_key}, timeout=60)
+                else:
+                    r = sessao.post(url, json=corpo_ollama(item, modelo), timeout=300)
                 if r.status_code == 200:
                     break
                 if r.status_code == 429 or r.status_code >= 500:
                     avisar(f"Gemini respondeu {r.status_code}; nova tentativa em {espera_429_s * (tentativa + 1):g} s")
                     continue
-                raise RuntimeError(f"API do Gemini respondeu {r.status_code}: {r.text[:2000]}")
+                raise RuntimeError(f"{motor} respondeu {r.status_code}: {r.text[:2000]}")
             else:
                 avisar("Limite de uso atingido (talvez o diário). O que foi feito está salvo; rode de novo mais tarde.")
                 break
             try:
-                respostas[item.id] = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                dados = r.json()
+                respostas[item.id] = (dados["candidates"][0]["content"]["parts"][0]["text"] if motor == "gemini"
+                                      else dados["message"]["content"])
             except (KeyError, IndexError):
                 log.warning("Sem texto para %s", item.id)
             if salvar and n % a_cada == 0:

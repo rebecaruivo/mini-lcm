@@ -162,3 +162,19 @@ def test_gerar_direto_retoma_e_para_no_limite():
     r = s.gerar_direto(itens, {"b0": "já"}, "chave", pausa_s=0, sessao=Sessao([429] * 4), avisar=lambda m: None,
                        espera_429_s=0)
     assert r == {"b0": "já"}
+
+
+def test_gerar_com_ollama_usa_o_mesmo_prompt_e_le_message_content():
+    texto = json.dumps({"nome": "marca linha", "visual": None, "funcional": None, "intencao": None})
+
+    class Sessao:
+        def post(self, url, json, timeout, headers=None):
+            assert url == "http://localhost:11434/api/chat" and headers is None  # sem chave
+            assert json["model"] == "gemma3:12b" and json["format"]["required"] == list(s.TIPOS)
+            assert "<produto>" in json["messages"][0]["content"]
+            r = _Resp({"message": {"content": texto}})
+            return r
+
+    r = s.gerar_direto([_item("a", "Produto A")], {}, "", "gemma3:12b", pausa_s=0, sessao=Sessao(),
+                       avisar=lambda m: None, motor="ollama")
+    assert r == {"a": texto}

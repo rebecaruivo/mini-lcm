@@ -312,6 +312,15 @@ mini-lcm sinteticas gerar --simular      # monta os pedidos; 3 prompts de exempl
 mini-lcm sinteticas gerar                # uma chamada por produto, com pausa; Ctrl+C e rodar de novo continua
 mini-lcm sinteticas montar               # pares filtrados, sem os parecidos com o gabarito
 ```
+O plano gratuito do Gemini tem limite diário de chamadas (na conta usada, cerca de 90 por dia):
+para milhares de produtos, use um modelo aberto na GPU local, pelo Ollama (sem limite e sem
+custo por chamada; mesmo prompt e mesmo formato de resposta):
+```bash
+curl -fsSL https://ollama.com/install.sh | sh    # instala o Ollama (uma vez)
+ollama pull gemma3:12b                           # baixa o modelo (~8 GB)
+mini-lcm sinteticas gerar --motor ollama         # continua de onde o Gemini parou
+```
+
 Com faturamento ativo no Google AI Studio, a API de lotes faz o mesmo pela metade do preço:
 `mini-lcm sinteticas enviar`, depois `mini-lcm sinteticas baixar --esperar` (o plano gratuito
 recusa lotes com 400 FAILED_PRECONDITION).
