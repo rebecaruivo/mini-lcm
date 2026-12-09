@@ -204,7 +204,8 @@ dados já estiverem em `dados/`, copie-os com `mini-lcm migrar-para-postgres`.
 
 **Testes:** `pytest` (sem rede e sem modelos, com um embedder falso e determinístico).
 O teste do Postgres usa um banco de teste, que ele apaga:
-`DATABASE_URL_TESTE=postgresql://... pytest tests/test_postgres.py`.
+`DATABASE_URL_TESTE=postgresql://... pytest tests/test_postgres.py`. Resultado da última
+execução em [docs/resultados-testes.md](docs/resultados-testes.md).
 
 ## Estrutura
 
