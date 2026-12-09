@@ -627,7 +627,8 @@ def cmd_treinar(cfg: Config, arm: Armazenamento, args) -> None:
     if not pares.exists():
         sys.exit(f"Arquivo de pares não encontrado: {pares}. Rode antes: mini-lcm sinteticas montar")
     saida = Path(args.saida) if args.saida else cfg.pasta_dados / "modelos" / "gemma-ajustado"
-    treinar(pares, saida, epocas=args.epocas, taxa=args.taxa, lote=args.lote, semente=args.semente)
+    treinar(pares, saida, epocas=args.epocas, taxa=args.taxa, lote=args.lote, semente=args.semente,
+            registro=args.registro)
 
 
 def cmd_custos(cfg: Config, arm: Armazenamento, args) -> None:
@@ -824,6 +825,8 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--taxa", type=float, default=2e-5, help="taxa de aprendizado")
     s.add_argument("--lote", type=int, default=64, help="pares por lote (mais = mais negativos; limite: memória da GPU)")
     s.add_argument("--semente", type=int, default=0)
+    s.add_argument("--registro", choices=["none", "tensorboard", "mlflow"], default="none",
+                   help="registro de experimentos (tensorboard: curvas; mlflow: comparar treinos)")
     s.set_defaults(func=cmd_treinar, sem_armazenamento=False)
 
     sub.add_parser("custos", help="tempo e custo por etapa").set_defaults(func=cmd_custos)

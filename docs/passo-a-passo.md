@@ -349,6 +349,13 @@ mini-lcm treinar --epocas 2 --lote 64        # salva em dados/modelos/gemma-ajus
 Mostra o acompanhamento (NDCG@10 e recall@10 das buscas separadas) antes e depois. Se faltar
 memória (`CUDA out of memory`), use `--lote 32`.
 
+Para registrar cada treino (parâmetros, curva da perda, métricas por época) e comparar treinos
+diferentes numa página local:
+```bash
+mini-lcm treinar --epocas 2 --registro mlflow
+mlflow ui                                    # abra http://localhost:5000
+```
+
 **Recalcular os vetores com o modelo ajustado e medir com o gabarito.** O transformer é
 compartilhado entre texto e imagem: as fotos também precisam ser recalculadas. Os vetores do
 modelo ajustado ganham chave própria; os do original continuam guardados.

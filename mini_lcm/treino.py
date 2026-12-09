@@ -70,7 +70,7 @@ def resumo_dos_pares(treino: list[dict], acompanhamento: list[dict]) -> str:
 
 
 def treinar(caminho_pares: Path, saida: Path, epocas: int = 1, taxa: float = 2e-5, lote: int = 64,
-            semente: int = 0, modelo_base: str = MODELO_BASE, avisar=print) -> dict:
+            semente: int = 0, modelo_base: str = MODELO_BASE, registro: str = "none", avisar=print) -> dict:
     """Treina e salva o modelo em `saida` (uma pasta por época em `saida/checkpoints`).
 
     -> {"antes": métricas de acompanhamento, "depois": métricas, "gpu": nome da GPU}.
@@ -145,7 +145,10 @@ def treinar(caminho_pares: Path, saida: Path, epocas: int = 1, taxa: float = 2e-
         save_total_limit=3,
         logging_steps=20,
         seed=semente,
-        report_to="none",
+        # Registro de experimentos: "tensorboard" (curvas de perda e métricas, local) ou "mlflow"
+        # (cada treino vira uma execução com parâmetros e métricas, para comparar treinos).
+        report_to=registro,
+        run_name=f"{saida.name}-ep{epocas}-lr{taxa:g}-lote{lote}",
     )
     trainer = SentenceTransformerTrainer(model=modelo, args=args, train_dataset=dados, loss=perda,
                                          evaluator=avaliador)
