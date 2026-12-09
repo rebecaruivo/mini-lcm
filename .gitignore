@@ -22,3 +22,7 @@ avaliacao/rotular*.html
 node_modules/
 package.json
 package-lock.json
+
+# Registro de experimentos (mini-lcm treinar --registro mlflow)
+mlruns/
+mlflow.db
