@@ -1,0 +1,23 @@
+### modelo original · consultas=consultas-escolha · mesma régua do fine-tuning
+Grade do peso da imagem na fusão · notas: ia · consultas de avaliacao/consultas-escolha.yaml
+
+| Categoria | Consultas | Peso da imagem | NDCG@10 | recall@10 | MRR |
+|---|---|---|---|---|---|
+| bonecas | 6 | 0 | 0.595 | 0.153 | 0.736 |
+| bonecas | 6 | 0.1 | 0.618 | 0.159 | 0.764 |
+| bonecas | 6 | 0.2 | 0.652 | 0.175 | 0.875 |
+| bonecas | 6 | 0.3 | 0.647 | 0.176 | 0.889 |
+| bonecas | 6 | 0.4 | 0.669 | 0.196 | 0.889 |
+| bonecas | 6 | 0.5 | 0.681 | 0.216 | 0.833 |
+| bonecas | 6 | 0.6 | 0.695 | 0.232 | 0.833 |
+| bonecas | 6 | 0.7 | 0.721 | 0.254 | 0.889 |
+| bonecas | 6 | 1 ← maior NDCG | 0.798 | 0.294 | 0.917 |
+| placas-de-video | 6 | 0 | 0.590 | 0.180 | 0.667 |
+| placas-de-video | 6 | 0.1 | 0.589 | 0.187 | 0.583 |
+| placas-de-video | 6 | 0.2 | 0.599 | 0.195 | 0.583 |
+| placas-de-video | 6 | 0.3 | 0.563 | 0.186 | 0.472 |
+| placas-de-video | 6 | 0.4 | 0.571 | 0.186 | 0.528 |
+| placas-de-video | 6 | 0.5 | 0.571 | 0.177 | 0.521 |
+| placas-de-video | 6 | 0.6 | 0.553 | 0.174 | 0.528 |
+| placas-de-video | 6 | 0.7 | 0.580 | 0.186 | 0.533 |
+| placas-de-video | 6 | 1 ← maior NDCG | 0.621 | 0.190 | 0.667 |

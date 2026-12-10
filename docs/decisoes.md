@@ -447,6 +447,25 @@ e o modelo ajustado fica em `dados/modelos/` (fora do git).
 - **Vetores do modelo ajustado com chave própria** (`GEMMA_MODELO`): o original continua
   disponível para a comparação antes/depois.
 
+**Resultados (2026-12-10):**
+- **Treino:** 10.800 pares de 3.600 produtos, 2 épocas. A GPU desta execução era uma RTX
+  5060 de 8 GB, não a de 16 GB; com lote 64 faltou memória, então o treino rodou com
+  `--lote 16` (5,5 min). O fallback de lote menor já estava previsto no guia.
+- **Acompanhamento** (buscas sintéticas fora do treino): NDCG@10 de 0,343 para 0,373,
+  recall@10 de 0,428 para 0,476, accuracy@1 de 0,260 para 0,280.
+- **Conjunto de escolha**, só notas da IA e o mesmo gabarito para os dois modelos: com o peso
+  escolhido pela regra, as bonecas vão de 0,721 (peso 0,7) para **0,921** (peso 0,5) e as
+  placas de 0,590 para **0,709** (peso 0). Nas bonecas, 0,5 e 0,7 não se distinguem
+  (diferença −0,012, IC 95% de −0,081 a +0,056); nas placas, 0,2 (0,725) não se distingue
+  de 0 (+0,016, IC de −0,013 a +0,048).
+- **Ressalvas:** são 6 consultas por categoria, e o conjunto de conferência ainda não foi
+  rodado com o modelo ajustado. Por isso ele **não vira o padrão** ainda; a promoção depende
+  da conferência. As notas humanas não servem para este antes/depois: o modelo ajustado traz
+  produtos que nunca passaram pela rotulagem, e a comparação mediria cobertura do gabarito.
+- **Artefatos:** modelo em `dados/modelos/gemma-ajustado/` (fora do git), relatórios em
+  `avaliacao/resultados/finetuning-base.txt` e `finetuning-gemma.txt`, detalhes em
+  `docs/resultados-busca.md`.
+
 ---
 
 ## 2026-11-29 · Dados do fine-tuning: buscas sintéticas geradas pelo Gemini

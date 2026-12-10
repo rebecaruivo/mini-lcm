@@ -266,3 +266,58 @@ a ser o padrão (`EMBEDDER=gemma2`). Um modelo só para texto e foto também sim
 manutenção e um futuro fine-tuning (que melhora os dois canais de uma vez). O custo é a
 indexação das fotos, que pede GPU. Ressalva: 6 consultas por categoria na escolha e 2 na
 conferência.
+
+## Fine-tuning do EmbeddingGemma 2
+
+O modelo foi ajustado com as buscas sintéticas da decisão de 2026-11-29: 10.800 pares de
+3.600 produtos no treino e 1.209 pares de 400 produtos no acompanhamento (esses produtos e
+todas as suas buscas ficam fora do treino). Configuração do `docs/decisoes.md`: 2 épocas,
+taxa 2e-5, MultipleNegativesRankingLoss, lote sem produto repetido e codificador de imagem
+congelado. A GPU desta execução tinha 8 GB (RTX 5060), então o lote foi 16 em vez de 64 para
+caber na memória; o treino levou 5,5 min. A reindexação com o modelo ajustado levou 26 s
+para os 13.984 títulos e 24 min para as 13.982 fotos.
+
+Buscas de acompanhamento, que o modelo nunca viu:
+
+| Métrica | Antes | Depois |
+|---|---|---|
+| NDCG@10 | 0,343 | **0,373** |
+| recall@10 | 0,428 | **0,476** |
+| accuracy@1 | 0,260 | **0,280** |
+
+NDCG@10 no conjunto de escolha, só notas da IA, com o mesmo gabarito para os dois modelos
+(`avaliacao/resultados/finetuning-base.txt` e `finetuning-gemma.txt`):
+
+| Peso da imagem | bonecas, original | bonecas, ajustado | placas, original | placas, ajustado |
+|---|---|---|---|---|
+| 0 | 0,595 | 0,797 | **0,590** | **0,709** |
+| 0,2 | 0,652 | 0,851 | 0,599 | 0,725 |
+| 0,3 | 0,647 | 0,875 | 0,563 | 0,702 |
+| 0,4 | 0,669 | 0,911 | 0,571 | 0,693 |
+| 0,5 | 0,681 | **0,921** | 0,571 | 0,696 |
+| 0,6 | 0,695 | 0,909 | 0,553 | 0,670 |
+| 0,7 | **0,721** | 0,909 | 0,580 | 0,686 |
+| 1 | 0,798 | 0,907 | 0,621 | 0,650 |
+
+(consultas de escolha; negrito = peso escolhido para cada modelo. No original das bonecas,
+o peso 1 não é elegível pela regra de nunca usar 100% imagem. Nas placas ajustadas, 0,2 tem
+o maior NDCG (0,725), mas não se distingue de 0 — ver abaixo.)
+
+**Leitura:**
+- O ajuste melhora os dois canais: o texto que aprendeu o vocabulário das buscas sintéticas
+  também aproxima as fotos certas (o transformer é compartilhado), e as duas categorias
+  sobem em toda a grade de pesos.
+- Com os pesos escolhidos pela regra do projeto (o maior NDCG sem chegar a 1 nas bonecas;
+  0 nas placas), as bonecas vão de 0,721 para **0,921** e as placas de 0,590 para **0,709**.
+  Nas placas, 0,2 dá 0,725, mas a diferença contra 0 não se distingue (pareado: +0,016,
+  intervalo de 95% de −0,013 a +0,048).
+- Nas bonecas, 0,5 e 0,7 também não se distinguem (pareado: −0,012, intervalo de −0,081 a
+  +0,056). A escolha de 0,5 é só o maior valor da grade.
+- **A avaliação com notas humanas não serve para este antes/depois.** O modelo ajustado traz
+  ao topo produtos que nunca passaram pela rotulagem humana; comparar com o original ali
+  mediria a diferença de cobertura do gabarito, não a qualidade. Por isso os dois modelos
+  foram medidos só com notas da IA, sobre o mesmo conjunto de pares julgados (o modelo
+  original ganhou 34 julgamentos novos).
+- São 6 consultas por categoria: os ganhos são grandes, mas os intervalos são largos. O
+  conjunto de conferência ainda não foi rodado para o modelo ajustado; a promoção a padrão
+  depende dele.

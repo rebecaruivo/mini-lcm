@@ -26,6 +26,11 @@ O projeto tem três partes:
   calculados numa GPU do Colab), a busca nas bonecas sobe de 0,651 para 0,721 de NDCG@10;
   nas placas, toda placa parece igual na foto, e o melhor é só texto. Peso da imagem: 0,7
   nas bonecas (regra: nunca 100% imagem) e 0 nas placas.
+- **Fine-tuning com buscas sintéticas.** Com 10.800 pares gerados a partir dos produtos, o
+  EmbeddingGemma 2 ajustado sobe o NDCG@10 do conjunto de escolha de 0,721 para 0,921 nas
+  bonecas (peso da imagem 0,5) e de 0,590 para 0,709 nas placas (peso 0). Nas buscas de
+  acompanhamento, que o modelo não viu, o NDCG@10 vai de 0,343 para 0,373. A conferência
+  ainda não foi rodada, então o modelo ajustado não é o padrão.
 - **O momento prevê mais que a pessoa.** Na recomendação, "o que está em alta nas últimas
   semanas" ganha de qualquer método personalizado isolado. Juntar o gosto da pessoa ao
   que está em alta é o melhor nas bonecas (hit@10 de 0,126) e não acrescenta nada nas placas.
@@ -250,8 +255,8 @@ dados/                         (fora do git) produtos, avaliações, vetores, bu
 
 ## Próximos passos
 
-- Fine-tuning do EmbeddingGemma 2 com buscas sintéticas geradas a partir dos produtos,
-  medido nas mesmas consultas do gabarito.
+- Conferir o EmbeddingGemma 2 ajustado no conjunto de conferência e escolher o peso da
+  imagem dele antes de torná-lo o padrão.
 - Peso da imagem que depende da consulta (mais imagem em buscas visuais, mais texto em
   buscas por nome), com mais consultas julgadas pela IA para escolher e conferir.
 - Personas sintéticas com preferências conhecidas, para medir se o perfil aprende o gosto.
