@@ -260,6 +260,48 @@
           "justificativa": "O produto é uma boneca Draculaura da linha Picture Day de Monster High, atendendo perfeitamente à busca da colecionadora.",
           "modelo": "gemini-3.5-flash-lite",
           "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00T03U5J4": {
+          "nota": 3,
+          "justificativa": "O produto é exatamente a boneca Draculaura da linha Collector de Monster High, atendendo perfeitamente à busca e ao perfil da colecionadora adulta.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07576BW49": {
+          "nota": 3,
+          "justificativa": "O produto é exatamente a boneca Draculaura da franquia Monster High buscada pela colecionadora.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B006O6EP14": {
+          "nota": 3,
+          "justificativa": "O produto é a boneca Draculaura da linha Ghouls Rule de Monster High, atendendo perfeitamente à busca da colecionadora adulta.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00FG8UPXI": {
+          "nota": 3,
+          "justificativa": "O produto é exatamente a boneca Draculaura da linha Monster High Original Favorites, atendendo perfeitamente à busca e ao perfil da colecionadora.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01AWGZBZ0": {
+          "nota": 3,
+          "justificativa": "O produto é exatamente a boneca Draculaura da franquia Monster High, atendendo perfeitamente à busca e ao perfil da colecionadora.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00HB7GRTS": {
+          "nota": 3,
+          "justificativa": "O produto é exatamente a boneca Draculaura da linha Monster High Sweet Screams, atendendo perfeitamente à busca e ao perfil da colecionadora.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B06XJ6GGPR": {
+          "nota": 3,
+          "justificativa": "O produto é exatamente a boneca Draculaura da linha Monster High com roupas e acessórios adicionais, atendendo perfeitamente à busca da colecionadora.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
         }
       },
       "auditados": [
@@ -562,6 +604,108 @@
           "justificativa": "O produto é uma boneca BJD com estética gótica/lolita e cabelo ruivo, falhando apenas no detalhe da cor do cabelo solicitada na busca.",
           "modelo": "gemini-3.5-flash-lite",
           "rubrica": "f3e5dc5b5a5f"
+        },
+        "B006O6EP14": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca Monster High com estética gótica e cabelo com mechas rosas, atendendo perfeitamente a todos os requisitos da busca e do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00C6PVXTY": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca Monster High com estética gótica e cabelo rosa, atendendo perfeitamente a todos os pontos da busca e ao perfil da colecionadora.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00B1MMXQA": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca com estética gótica/alternativa e cabelo rosa, atendendo perfeitamente a todos os requisitos da busca e do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B008HT55PQ": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca Monster High com estética gótica e cabelo rosa, atendendo perfeitamente a todos os requisitos da busca e do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01CFQE9JY": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca Monster High Draculaura que possui estética gótica e mechas ou detalhes rosa no cabelo, atendendo perfeitamente ao que a colecionadora busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B008B68IUO": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca Monster High Draculaura com estética gótica e mechas rosadas no cabelo, atendendo perfeitamente à busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0BPW84KZR": {
+          "nota": 3,
+          "justificativa": "A boneca Draculaura da Monster High possui estética gótica e cabelo rosa, atendendo perfeitamente a todos os pontos da busca da colecionadora.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B002PHPBTG": {
+          "nota": 2,
+          "justificativa": "O produto é uma boneca com estética gótica da linha BeGoths, mas possui cabelo preto em vez de rosa, faltando um dos detalhes da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00CKH9WOQ": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca Monster High que possui estética gótica e cabelo rosa, atendendo perfeitamente a todos os requisitos da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00IJA41RG": {
+          "nota": 1,
+          "justificativa": "O produto é uma boneca com cabelo rosa, mas tem uma estética pop e colorida, faltando o estilo gótico solicitado na busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B002M3CSZI": {
+          "nota": 2,
+          "justificativa": "O produto é uma Barbie de Halloween com vestido preto de teias de aranha e detalhes em rosa, mas a boneca tem cabelo loiro e chapéu rosa, faltando o cabelo rosa pedido. Recebe nota 2 por atender ao essencial da busca (boneca com estética gótica e toques em rosa) com uma diferença menor no detalhe do cabelo.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B008HZAMKS": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca Monster High com estética gótica e detalhes em rosa, atendendo perfeitamente à busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00C6PRL18": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca Monster High com temática gótica/vampirescra e cabelo rosa, atendendo perfeitamente a todos os pontos da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00T03U5J4": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca de colecionador da Monster High com estética gótica e cabelo rosa, atendendo perfeitamente à busca e ao perfil da colecionadora adulta.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B09NZG5SPD": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca Monster High Draculaura com estética gótica e cabelo rosa e preto, atendendo exatamente a todos os pontos da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B002YRXDP6": {
+          "nota": 1,
+          "justificativa": "O produto é uma Barbie fada com cabelo rosa e roupas coloridas, que não possui a estética gótica buscada pela colecionadora. Como é uma boneca com o cabelo rosa pedido, mas com um estilo totalmente oposto ao gótico, recebe nota 1.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B004PI60RK": {
+          "nota": 1,
+          "justificativa": "O produto é uma boneca bebê com cabelo loiro e roupas em tons de roxo, verde e branco, sem qualquer estética gótica ou cabelo rosa.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
         }
       },
       "auditados": [
@@ -840,6 +984,48 @@
         "B000BTF32U": {
           "nota": 3,
           "justificativa": "O produto é uma boneca Barbie vestida de noiva, atendendo exatamente ao que foi buscado, embora o preço alto e o status de colecionador sejam irrelevantes para a nota, pois não foram restrições informadas na busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B000JK7FPY": {
+          "nota": 2,
+          "justificativa": "O produto é uma Barbie vestida com trajes de casamento tradicionais indianos (Wedding Fantasy), atendendo à busca por uma boneca com vestido de noiva, embora com uma variação cultural em relação ao estilo ocidental tradicional.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B002F9MRP0": {
+          "nota": 3,
+          "justificativa": "O produto é um conjunto de bonecas Barbie e Ken vestidos de noivos, atendendo perfeitamente à busca por uma boneca com vestido de noiva. A nota é 3 porque o tamanho grande e o preço de colecionador não invalidam o produto para a busca, conforme as regras.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0006433MW": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca Barbie vestida de noiva com véu, atendendo perfeitamente à busca por uma boneca com vestido de noiva, mesmo que o perfil mencione o uso em bolo de casamento.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B002A1HXYS": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca Barbie vestida de noiva, exatamente como solicitado na busca. Atende perfeitamente ao requisito da busca, mesmo que a intenção seja decorar um bolo.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B004WLXR9E": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca Barbie vestida de noiva, atendendo perfeitamente ao que foi buscado. Como o tamanho da boneca não foi especificado, ela atende integralmente.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00142X5BE": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca Barbie de colecionador vestida de noiva, atendendo perfeitamente ao que foi buscado. Como a busca não restringe tamanho ou preço, a edição de colecionador não impede o uso para decoração de bolo.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B002WX2RHC": {
+          "nota": 3,
+          "justificativa": "O produto é uma Barbie colecionável vestida de noiva, atendendo perfeitamente ao que foi buscado. O fato de ser uma edição especial de colecionador não impede o uso, pois a busca não restringe o tipo ou preço do produto.",
           "modelo": "gemini-3.5-flash-lite",
           "rubrica": "f3e5dc5b5a5f"
         }
@@ -1205,6 +1391,60 @@
           "justificativa": "O produto é uma boneca interativa Baby Alive que chora lágrimas de verdade, atende ao essencial da busca e é ideal para o perfil da criança.",
           "modelo": "gemini-3.5-flash-lite",
           "rubrica": "f3e5dc5b5a5f"
+        },
+        "B077B72P4R": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca bebê interativa preenchida com água, que acompanha mamadeira e fraldas, atendendo perfeitamente à busca e ao perfil de uma criança de 4 anos.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B001E03OUS": {
+          "nota": 1,
+          "justificativa": "O produto é uma boneca voltada para o desfralde que faz xixi, mas trata-se de um boneco de pano estilizado e não há menção de que ele chora. Recebe nota 1 por ser um item relacionado do mesmo tipo de boneca, mas falta o ponto essencial do choro.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B085VJQK36": {
+          "nota": 1,
+          "justificativa": "O produto é um conjunto de mini bonecas surpresa com fralda que muda de cor na água, mas não chora nem faz xixi como pedido na busca. Recebe nota 1 por ser do mesmo tipo geral de produto (boneca de bebê) mas não atender aos requisitos essenciais de chorar e fazer xixi.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01IV3CVNG": {
+          "nota": 1,
+          "justificativa": "O produto é uma boneca bebê interativa de banho com acessórios, mas não chora nem faz xixi como a busca pede.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07RHB1HB4": {
+          "nota": 2,
+          "justificativa": "O produto é uma boneca interativa estilo bebê (The Bellies), que atende ao tipo de item buscado, mas não especifica se chora ou faz xixi como pedido.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07RG8BWG8": {
+          "nota": 2,
+          "justificativa": "O produto é uma boneca bebê interativa apropriada para a idade buscada, mas falta a função específica de chorar e fazer xixi pedida na busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0050QQV1G": {
+          "nota": 1,
+          "justificativa": "O produto é uma boneca Baby Alive interativa, do mesmo tipo buscado, mas trata-se de uma linha diferente (Crib Life) que não possui as funções específicas de chorar e fazer xixi solicitadas na busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07BHHBWZG": {
+          "nota": 2,
+          "justificativa": "O produto é uma boneca bebê interativa que bebe água e usa fralda, atendendo ao essencial da busca por uma boneca que faz xixi, embora não mencione o choro explicitamente.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08NX2KJSP": {
+          "nota": 1,
+          "justificativa": "O produto é uma boneca interativa Baby Alive voltada para brincadeiras na água, mas falta a função específica de chorar e fazer xixi pedida na busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
         }
       },
       "auditados": [
@@ -1512,6 +1752,78 @@
         "B08SGQXBR7": {
           "nota": 3,
           "justificativa": "O produto é uma boneca negra com cabelo cacheado volumoso, atendendo perfeitamente a todos os requisitos da busca e do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B084LMCG69": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca Barbie negra com cabelo cacheado, atendendo perfeitamente a todos os requisitos da busca e ao objetivo de representatividade do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B001JGOS5M": {
+          "nota": 3,
+          "justificativa": "O produto é uma Barbie negra com cabelo ondulado/cacheado, atendendo perfeitamente aos requisitos da busca e do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00IVFC24S": {
+          "nota": 2,
+          "justificativa": "O produto é uma boneca negra, mas a foto e o título mostram que o cabelo é ondulado/liso e não cacheado como pedido, atendendo parcialmente ao perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00IYODNEO": {
+          "nota": 1,
+          "justificativa": "O produto é uma boneca negra, mas a foto e o texto mostram que ela tem cabeça careca ou com cabelo extremamente curto, sem os cachos solicitados na busca. Por faltar o cabelo cacheado essencial para a identificação da criança, recebe nota 1.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01ARGBP96": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca Barbie negra com cabelos cacheados, atendendo exatamente a todos os requisitos da busca e do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00FYWH7CS": {
+          "nota": 2,
+          "justificativa": "O produto é uma boneca Barbie negra, mas pela foto e pelo texto o seu cabelo é liso e ondulado, e não cacheado como a busca pede.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00T03UANK": {
+          "nota": 1,
+          "justificativa": "O produto é uma boneca negra, mas a foto e o título mostram que ela possui cabelo liso, falhando no requisito essencial de ter cabelo cacheado.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00BFREM42": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca negra com cabelo cacheado, atendendo perfeitamente a todos os requisitos da busca e do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B002IB7Q0Q": {
+          "nota": 2,
+          "justificativa": "O produto é uma Barbie negra, mas o cabelo da boneca é curto e crespo/afro volumoso (não cacheado longo).",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00KEXI5ZU": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca negra com cabelo cacheado e volumoso, atendendo perfeitamente aos requisitos da busca e ao objetivo de identificação da criança.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01C3CTM42": {
+          "nota": 3,
+          "justificativa": "O produto é uma estatueta colecionável de vinil estilo Funko de uma boneca negra com cabelo cacheado (Afro). Embora seja um item colecionável de vinil e não uma boneca tradicional de brinquedo, atende exatamente aos requisitos da busca e ao objetivo de representatividade do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0957HYNCQ": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca negra com cabelo cacheado volumoso e acessórios, atendendo perfeitamente à busca e ao perfil para identificação da criança.",
           "modelo": "gemini-3.5-flash-lite",
           "rubrica": "f3e5dc5b5a5f"
         }
@@ -1850,6 +2162,84 @@
           "justificativa": "O produto é um kit de mini bonecas surpresa adequado para a faixa etária de 6 anos, atendendo perfeitamente à busca genérica por um presente de aniversário sem restrição de personagem.",
           "modelo": "gemini-3.5-flash-lite",
           "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08SSHJM5V": {
+          "nota": 3,
+          "justificativa": "O produto é um brinquedo da My Little Pony com acessórios, adequado para crianças da idade mencionada. Como a busca era ampla e sem restrição de personagem, atende perfeitamente ao pedido de presente.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07NQH2KYV": {
+          "nota": 3,
+          "justificativa": "O produto é um kit de boneca personalizável adequado para crianças a partir de 6 anos, atendendo perfeitamente à busca aberta por um presente para essa faixa etária.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07YTXKLX2": {
+          "nota": 3,
+          "justificativa": "O produto é um kit de boneca customizável adequado para crianças a partir de 6 anos, encaixando-se perfeitamente na busca por um presente para uma menina dessa idade sem exigências específicas.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0BDGLWKN6": {
+          "nota": 3,
+          "justificativa": "O produto é um brinquedo My Little Pony adequado para crianças a partir de 5 anos, atendendo perfeitamente à busca por um presente para uma menina de 6 anos sem preferência de personagem.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B097VJSVRY": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca JoJo Siwa recomendada para maiores de 6 anos, perfeita como presente para uma menina dessa idade conforme o perfil buscado.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08SSSRJJD": {
+          "nota": 3,
+          "justificativa": "O produto é um brinquedo da franquia My Little Pony com acessórios, adequado para o perfil de presente para uma criança de 6 anos sem restrição de personagem. Recebe nota 3 pois atende perfeitamente à busca aberta por presente.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B096BPMTQN": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca fashion recomendada para crianças a partir de 6 anos, o que atende perfeitamente à busca aberta por um presente de aniversário para uma menina dessa idade.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B000HB89SC": {
+          "nota": 3,
+          "justificativa": "O produto é um brinquedo do My Little Pony adequado para a faixa etária de 6 anos, atendendo perfeitamente à busca aberta por um presente.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07MB4XZRF": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca adequada para a faixa etária de 6 anos especificada na busca, servindo perfeitamente como presente de aniversário.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B09NMKSMWR": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca indicada para crianças a partir de 6 anos, perfeita como presente já que a busca não exigia nenhuma personagem específica.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B09P9SVGYC": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca Enchantimals com figura de animal, adequada para a faixa etária de 6 anos e sem exigências específicas de personagem. Como a busca pedia apenas um presente para menina de 6 anos sem restrições, o item atende perfeitamente.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08SSZP7VZ": {
+          "nota": 3,
+          "justificativa": "O produto é um brinquedo da My Little Pony adequado para crianças a partir de 5 anos, atendendo perfeitamente à busca por um presente genérico para uma menina de 6 anos sem personagem específica.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0BMDWGYJ1": {
+          "nota": 3,
+          "justificativa": "O produto é uma boneca voadora que serve perfeitamente como brinquedo de presente para uma menina de 6 anos, atendendo a todos os pontos da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
         }
       },
       "auditados": [
@@ -2115,6 +2505,36 @@
           "justificativa": "O produto é exatamente a placa de vídeo GeForce RTX 3060 com 12 GB de VRAM solicitada na busca e reforçada pelo perfil.",
           "modelo": "gemini-3.5-flash-lite",
           "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08WHJPBFX": {
+          "nota": 3,
+          "justificativa": "O produto é exatamente a placa de vídeo ASUS TUF Gaming GeForce RTX 3060 com 12GB de memória, atendendo perfeitamente a todos os requisitos da busca e do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B09VTKGQHV": {
+          "nota": 3,
+          "justificativa": "O produto é exatamente a placa de vídeo GeForce RTX 3060 com 12GB buscada, sendo um modelo OEM da HP. Recebe nota 3 por atender perfeitamente a todos os pontos da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B09719T6FT": {
+          "nota": 3,
+          "justificativa": "O produto é exatamente a placa de vídeo GeForce RTX 3060 com 12 GB solicitada na busca e especificada no perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08XQX96RN": {
+          "nota": 3,
+          "justificativa": "O produto é exatamente a placa de vídeo GeForce RTX 3060 com 12 GB buscada, sendo uma variação de modelo (AORUS Elite) que atende perfeitamente ao que o perfil exige.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B09NJLLC2P": {
+          "nota": 3,
+          "justificativa": "O produto é exatamente a placa de vídeo GeForce RTX 3060 com 12GB solicitada na busca e no perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
         }
       },
       "auditados": [
@@ -2361,6 +2781,90 @@
           "justificativa": "O produto é uma placa de vídeo da Gigabyte com acabamento em cor branca, atendendo perfeitamente à busca e ao perfil.",
           "modelo": "gemini-3.5-flash-lite",
           "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07P1F7GM3": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo GeForce RTX 2060 com detalhes e carenagem brancos, atendendo perfeitamente ao que a pessoa buscou para montar um PC branco.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07BZ4MW49": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo da EVGA com detalhes em branco na carcaça, atendendo perfeitamente ao que a pessoa busca para combinar com seu PC.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B081SY49YL": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo com carenagem branca, atendendo perfeitamente ao pedido e ao perfil que busca componentes para um PC branco.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01G3FXTIU": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo com carenagem branca, atendendo perfeitamente à busca e ao perfil que deseja montar um PC todo branco.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0BQ42T9CL": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon RX 6700 XT com design na cor branca (Spectral White), atendendo perfeitamente à busca e ao perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B014BJMQLG": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo que possui a carcaça na cor branca, atendendo perfeitamente ao requisito da busca e ao perfil do usuário.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0B2KGSFN4": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo da edição branca (White OC Edition), atendendo perfeitamente à busca e ao perfil que deseja montar um PC todo branco.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07YBVKTL8": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo da Gigabyte com acabamento em cor branca, atendendo perfeitamente à busca e ao perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B09GS84DK9": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo GeForce RTX 3060 Ti na versão branca, atendendo perfeitamente à busca e ao perfil do usuário.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0007T26Y2": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo antiga cujo termo \"Whitebox\" no título refere-se a um produto sem embalagem comercial de marca, e não à cor do hardware. Portanto, não atende ao requisito de ser uma placa de vídeo branca para combinar com o PC.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B094MM9X6S": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo da edição Spectral White, que possui design totalmente branco e atende perfeitamente à busca e ao perfil do usuário.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07J5LFZQM": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo da Gigabyte com acabamento branco, atendendo perfeitamente à busca e ao perfil do usuário que deseja montar um PC todo branco.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0BRR1MPTX": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo da linha Aero da Gigabyte, que possui design e acabamento na cor branca, atendendo perfeitamente ao que foi buscado.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0BM9QC9MQ": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo GeForce RTX 3070 na edição branca (White Edition), atendendo exatamente ao que a busca pede e combinando perfeitamente com o PC branco do usuário.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
         }
       },
       "auditados": [
@@ -2593,6 +3097,144 @@
         "B00MNGI8QW": {
           "nota": 3,
           "justificativa": "O produto é uma placa de vídeo GeForce GT 720 que possui o sufixo LXPB indicando perfil baixo e acompanha os suportes low profile na foto, atendendo perfeitamente à busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0711NWFJX": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo ZOTAC GeForce GT 1030 explicitamente descrita e fotografada no formato low profile, atendendo perfeitamente ao requisito da busca e ao perfil do usuário.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B09GKKTM6L": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo GT 730 explicitamente de perfil baixo (low profile), acompanhada dos suportes correspondentes, atendendo perfeitamente à busca e à necessidade do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B09ZGZZ9RL": {
+          "nota": 3,
+          "justificativa": "A foto e o produto mostram uma placa de vídeo GeForce GT 730 que inclui os suportes de perfil baixo ('low profile brackets'), atendendo perfeitamente ao que a pessoa busca para seu PC compacto.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0851J89JF": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo GeForce GT 1030 que possui formato e espelho de perfil baixo (low profile) visíveis na foto, atendendo perfeitamente ao requisito da busca para um PC compacto.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0BG1MT7VG": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo GeForce 210 explicitamente descrita como low profile e acompanhada de suportes de perfil baixo na imagem, atendendo perfeitamente ao requisito da busca para PC compacto.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07418KF7N": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo EVGA GeForce GT 1030 explicitamente especificada como Low Profile no título e adequada para gabinetes compactos, atendendo perfeitamente à busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01489IAKU": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo NVIDIA no formato low profile, atendendo perfeitamente à busca por placa para PC compacto.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0747VDH9Z": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo EVGA GeForce GT 710 com formato low profile, atendendo perfeitamente ao requisito da busca e ao perfil do usuário.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08L96DKX7": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo GeForce GT 710 com design low profile e suportes inclusos, atendendo exatamente aos requisitos da busca e ao perfil do usuário para gabinete compacto.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B073VPFBRD": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo EVGA GeForce GT 710 em formato low profile, atendendo perfeitamente a todos os requisitos da busca e do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0861ZCNG6": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo GeForce GT 1030 que possui formato e espelho de perfil baixo (low profile), atendendo perfeitamente ao requisito da busca e do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B073VNTXHX": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo EVGA GeForce GT 710 explicitamente do tipo Low Profile, atendendo perfeitamente ao requisito do PC compacto.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07C3DWK1Z": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo GeForce GT 1030 com design low profile e suporte curto, atendendo perfeitamente à busca e à necessidade de um PC compacto.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01BDO7L3U": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo EVGA GT 710 com formato low profile e single slot, atendendo perfeitamente ao requisito de caber em um PC compacto.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B09NY1HNGB": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo GT 730 low profile com suportes de perfil baixo inclusos, atendendo exatamente à busca e ao perfil do usuário.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B071DY2VJR": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo GeForce GT 1030 no formato low profile, atendendo perfeitamente ao requisito de perfil baixo para gabinete compacto.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08QN21CRF": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo MSI GT 1030 no formato ITX, que possui altura padrão e suporte longo, não sendo do tipo low profile essencial para o perfil do usuário.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B016YJY434": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo GeForce GT 730 no formato low profile, atendendo exatamente à busca por uma placa de perfil baixo para gabinete compacto.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B073SWN4ZM": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo Gigabyte GeForce GT 710 que possui o sufixo 2GL no modelo e formato low profile, atendendo perfeitamente ao requisito da busca e do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0C6GNL7YW": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo GT 730 explicitamente descrita e fotografada como 'Low Profile', acompanhada dos suportes de perfil baixo necessários. Atende perfeitamente à busca pelo formato e para o perfil de PC compacto.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08Z39BM4N": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo GT 1030 que possui o suporte de perfil baixo (low profile) visível na foto e o formato adequado para gabinetes compactos.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B071L9QT35": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo Gigabyte GeForce GT 710 que, pela foto e padrão de construção compacto, atende perfeitamente ao requisito de perfil baixo para gabinetes pequenos.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0C5JDHYQR": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo GT 1030 que acompanha o suporte de perfil baixo (low profile), atendendo exatamente ao que a pessoa busca para o PC compacto.",
           "modelo": "gemini-3.5-flash-lite",
           "rubrica": "f3e5dc5b5a5f"
         }
@@ -2872,6 +3514,144 @@
           "justificativa": "O produto é uma placa de vídeo RTX 3060 Ti que possui duas ventoinhas visíveis na imagem, contrariando o requisito explícito de ser sem ventoinha (fanless).",
           "modelo": "gemini-3.5-flash-lite",
           "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01HI6TVTE": {
+          "nota": 0,
+          "justificativa": "O produto é um kit de prática de soldagem (placa de circuito impresso para treinar), e não uma placa de vídeo ou placa-mãe funcional para PC. Recebe nota 0 por ser um tipo de produto completamente diferente do buscado.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07QF9MJFR": {
+          "nota": 3,
+          "justificativa": "Trata-se de uma placa de vídeo com resfriamento passivo (passive cooling) e sem ventoinhas, atendendo perfeitamente à busca e ao perfil de PC silencioso.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01N06QJMR": {
+          "nota": 0,
+          "justificativa": "O produto é uma ponte SLI para conectar placas de vídeo, e não uma placa gráfica passiva como buscado.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B005Y6JRE0": {
+          "nota": 0,
+          "justificativa": "O produto é um cartão de controle de acesso físico, não tendo nenhuma relação com uma placa de vídeo ou hardware de PC. Recebe nota zero por ser completamente irrelevante para a busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B001I2ERQW": {
+          "nota": 0,
+          "justificativa": "O produto é uma placa de som (Xonar HDav 1.3), enquanto a busca pede uma placa de vídeo ou placa gráfica silenciosa para um PC. Recebe nota 0 por ser um tipo de placa totalmente diferente do necessário para a montagem pretendida.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01NCOXB2Q": {
+          "nota": 0,
+          "justificativa": "O produto é um conjunto de buzzers/campainhas eletrônicas para Arduino, totalmente irrelevante para a busca por uma placa de vídeo sem ventoinha.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B071GW83XY": {
+          "nota": 1,
+          "justificativa": "O produto é um bloco de resfriamento líquido (water block) para placa de vídeo, e não uma placa de vídeo completa sem ventoinha.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0036Z9TB2": {
+          "nota": 0,
+          "justificativa": "O produto é uma base refrigerada para notebook com duas ventoinhas, o que contradiz completamente a busca por uma placa sem ventoinha.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01HSRKHXW": {
+          "nota": 0,
+          "justificativa": "O produto é uma ponte SLI para placas de vídeo, e não uma placa de vídeo em si. Por ser um componente totalmente diferente do buscado, recebe nota zero.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0B75W1D92": {
+          "nota": 0,
+          "justificativa": "O produto é um suporte para placa de vídeo com iluminação RGB, e não uma placa de vídeo passiva.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07HH2PZY6": {
+          "nota": 0,
+          "justificativa": "O produto é um adaptador de montagem VESA para monitores e não tem relação com uma placa de vídeo silenciosa.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B073SLRQLN": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa gráfica com resfriamento passivo (sem ventoinha), o que atende perfeitamente ao pedido por uma placa silenciosa sem ventoinha para PC.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08CC6VB1H": {
+          "nota": 0,
+          "justificativa": "O produto é um suporte para placa de vídeo (GPU Holder), e não uma placa de vídeo de fato. Recebe nota zero por ser um item completamente diferente do que foi buscado.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0023B1346": {
+          "nota": 0,
+          "justificativa": "O produto é apenas um suporte (bracket) para placa de vídeo e não a placa em si. Recebe nota zero por ser um acessório e não atender à busca por uma placa de vídeo.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00GPAWTE4": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de computação profissional NVIDIA Tesla K40 passiva (sem ventoinha), que tecnicamente atende à busca por placa silenciosa sem ventoinha. No entanto, por ser um módulo de computação para servidores sem saídas de vídeo convencionais, não serve como placa gráfica para um PC de sala, recebendo nota 1 por ser o tipo errado de placa.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0017PIEAA": {
+          "nota": 0,
+          "justificativa": "O produto é um computador barebone completo e não uma placa de vídeo silenciosa. Trata-se de um tipo de produto totalmente diferente do buscado.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01N6A4M81": {
+          "nota": 0,
+          "justificativa": "O produto é uma ponte SLI (acessório para conectar duas placas de vídeo) e não uma placa de vídeo passiva sem ventoinha.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0813Q32N1": {
+          "nota": 0,
+          "justificativa": "O produto é uma ventoinha de reposição para placa de vídeo, o oposto exato de uma placa sem ventoinha.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07ZCK15QV": {
+          "nota": 0,
+          "justificativa": "O produto é uma placa de mineração (hashboard de Bitmain Antminer S9) e não uma placa de vídeo ou placa-mãe para PC, sendo completamente irrelevante para a busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07JR3M6T4": {
+          "nota": 0,
+          "justificativa": "O produto é um suporte vertical para placa de vídeo com cabo extensor, e não uma placa gráfica silenciosa.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07X4VK1V4": {
+          "nota": 0,
+          "justificativa": "O produto é uma placa de expansão USB PCIe (controladora), que não tem relação com uma placa de vídeo ou placa silenciosa para PC buscada.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B093X93D1V": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo com duas ventoinhas visíveis na foto e no projeto, o que contraria diretamente a busca por uma placa sem ventoinha (fanless).",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08PTTR6KG": {
+          "nota": 1,
+          "justificativa": "O produto é um cabo riser PCI-E (extensor), que é um acessório e não uma placa gráfica passiva buscada.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
         }
       },
       "auditados": [
@@ -3094,6 +3874,168 @@
         "B08PFX6PZ6": {
           "nota": 3,
           "justificativa": "O produto é uma placa de vídeo AMD Radeon RX 6800 XT com exatamente 16 GB de memória, atendendo perfeitamente a todos os requisitos da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B09YXQHD5F": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon RX 6900 XT com 16GB de memória, atendendo perfeitamente a todos os requisitos da busca e do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B082FWK6P5": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon, mas possui 8 GB de memória em vez dos 16 GB exigidos na busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B09WXK7L8J": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon RX 6950 XT com 16 GB de memória, atendendo perfeitamente a todos os requisitos da busca e do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08NS4W2ZY": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon RX 6800 XT com 16 GB de memória, atendendo exatamente a todos os requisitos da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07WGY28SN": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa gráfica AMD Radeon Pro WX 3200 com apenas 4GB de memória, falhando no requisito essencial de 16GB exigido na busca, mas mantendo-se como uma placa do mesmo fabricante. Recebe nota 1 por ser um modelo diferente do mesmo tipo de produto sem a especificação principal.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08NN76VJD": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon RX 6800 com 16 GB de memória, atendendo perfeitamente a todos os requisitos da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0B49CP8RN": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon RX 6800 com 16GB de memória, atendendo perfeitamente a todos os requisitos da busca e do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B09831VKQ7": {
+          "nota": 2,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon Pro W6800 com 32GB de memória, diferindo apenas na quantidade de memória buscada (16GB), o que configura uma diferença de versão relevante.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08N6ZLX9B": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa gráfica AMD Radeon RX 6800 XT com 16GB de memória, atendendo perfeitamente a todos os requisitos da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08Q36SRKK": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon RX 6900 XT com 16 GB de memória, atendendo perfeitamente a todos os requisitos da busca e do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0957GBK9W": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon RX 6900 XT com 16 GB de memória, atendendo perfeitamente ao que foi buscado.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08QV6T8TG": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon RX 6800 XT com 16GB de memória, atendendo perfeitamente ao que foi buscado.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0B49FVPH1": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon RX 6800 XT com exatamente 16GB de memória, atendendo perfeitamente a todos os requisitos da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08MNZM5TK": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa gráfica AMD Radeon RX 6800 com 16GB de memória, atendendo perfeitamente a todos os requisitos da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07H4WZL1F": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa gráfica AMD Radeon Pro WX 8200, mas este modelo específico possui 8 GB de memória de vídeo, não atendendo ao requisito de 16 GB solicitado.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08MVCLBWK": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon RX 6800 com 16 GB de memória GDDR6, atendendo exatamente a todos os requisitos da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01HTMB89I": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa gráfica AMD Radeon RX 480 com 8 GB de memória, mas a busca exige especificamente 16 GB. Recebe nota 1 por ser do mesmo tipo de placa, mas com capacidade de memória diferente do solicitado.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01HDUVQZC": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa gráfica AMD Radeon RX 480 com 8GB de memória, portanto é do mesmo tipo de placa buscada, mas possui metade da quantidade de memória exigida na busca de 16GB.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0B2KLZ1WK": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa gráfica AMD Radeon RX 6600 XT com 8GB de memória, mas a busca exige especificamente 16GB de memória de vídeo.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B073Q1SBB9": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa gráfica AMD Radeon Pro WX 3100 com apenas 4 GB de memória, falhando no requisito essencial de 16 GB buscado. Recebe nota 1 por ser uma placa do mesmo tipo, mas com capacidade de memória bem diferente da solicitada.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0C5S9CHMG": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa gráfica AMD Radeon RX 7600, mas possui 8GB de memória de vídeo em vez dos 16GB exigidos na busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0756FRL83": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa gráfica AMD Radeon RX Vega 56 com 8 GB de memória, mas a busca exige especificamente 16 GB de memória.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B000IXZ3R4": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa gráfica AMD Radeon X1650 Pro com apenas 512MB de memória, não atendendo ao requisito essencial de 16GB da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B095KTKHL7": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa gráfica AMD Radeon RX 5700 com 8GB de memória, falhando no requisito essencial de possuir 16GB conforme solicitado na busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B074DK6NHQ": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon RX Vega 64 com 8 GB de memória, mas a busca exige especificamente 16 GB de memória.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07958RQW5": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa gráfica AMD Radeon RX Vega 56, mas possui apenas 8 GB de memória de vídeo em vez dos 16 GB exigidos pela busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08BPGKD6K": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo Radeon RX 580 com apenas 8GB de memória, falhando no requisito essencial de 16GB exigido na busca.",
           "modelo": "gemini-3.5-flash-lite",
           "rubrica": "f3e5dc5b5a5f"
         }
@@ -3343,6 +4285,168 @@
         "B07YY52YP6": {
           "nota": 0,
           "justificativa": "O produto é uma placa de captura de vídeo externa e não uma placa de vídeo (GPU) para jogar no PC. Trata-se de um item totalmente irrelevante para a busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00368CIBC": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo Radeon HD 5450 muito antiga e de entrada, incapaz de rodar jogos atuais em Full HD, embora seja uma placa de vídeo barata. Por ser um modelo extremamente defasado para jogos modernos, recebe nota 1 por ser o mesmo tipo de item mas não atender ao requisito essencial de desempenho.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B076C9KRD9": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo GeForce GT 710, que é do mesmo tipo de placa buscada, mas com desempenho insuficiente para jogar em Full HD de forma adequada em jogos atuais. Recebe nota 1 por ser uma placa de vídeo, mas sem atender ao requisito essencial de desempenho para o perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B075T4YQR4": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo VisionTek Radeon 5450, que embora seja barata e do mesmo tipo buscado, é um modelo extremamente antigo e defasado, incapaz de rodar jogos atuais em Full HD conforme exigido pelo perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01AY7927A": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo GeForce GT 710 de 1GB, que embora seja barata, é extremamente antiga e fraca para rodar jogos atuais em Full HD, falhando no essencial do perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B06VWDBR4B": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon R7 450, que pertence ao mesmo tipo de componente buscado, mas trata-se de um modelo antigo e de entrada incapaz de rodar jogos atuais em Full HD de forma satisfatória para um PC gamer.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B007A44T42": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo HD 7770, que é um modelo antigo e fraco para os jogos atuais em Full HD exigidos no perfil. Recebe nota 1 por ser uma placa de vídeo, mas totalmente inadequada para o desempenho esperado na busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0036DD4CO": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo muito antiga e fraca (Radeon HD 5450), incapaz de rodar jogos atuais em Full HD, embora seja do mesmo tipo de produto buscado.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B091QFL9WJ": {
+          "nota": 1,
+          "justificativa": "Trata-se de uma placa de vídeo muito antiga (Radeon HD 5450), incapaz de rodar jogos atuais em 1080p, recebendo nota 1 por ser uma placa de vídeo barata mas totalmente inadequada para o propósito da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00WMJMDG6": {
+          "nota": 0,
+          "justificativa": "O produto é uma placa de captura de vídeo e TV (HD-PVR), e não uma placa de vídeo dedicada para jogos. Recebe nota 0 por ser um tipo de placa completamente diferente do que a busca exige para jogar.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00TCXT1KQ": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo muito antiga e fraca (Radeon HD 6350 de 512MB), incapaz de rodar jogos atuais em Full HD. Recebe nota 1 por ser uma placa de vídeo, mas totalmente inadequada para o objetivo de jogar.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07FF1PMT5": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo HP Radeon R7 450, que embora seja uma placa de vídeo, é um modelo muito antigo e fraco, incapaz de rodar jogos atuais em 1080p conforme buscado. Por ser um modelo bem diferente e inadequado para o propósito de jogos atuais, recebe nota 1.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B00AHV7OXS": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon HD 6450, que embora seja do mesmo tipo de placa buscada, é um modelo muito antigo e de entrada incapaz de rodar jogos atuais em 1080p conforme o perfil.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0B3RKZFLM": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo Radeon HD 5450, que embora seja do tipo buscado, é extremamente antiga e fraca, incapaz de rodar jogos atuais em 1080p conforme o perfil de quem busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0BRBR9N7G": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo RX 550 2GB barata, mas a RX 550 é extremamente fraca para rodar jogos atuais em 1080p, falhando no essencial do perfil do usuário.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01B9LUPDU": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo GeForce GT 710, que apesar de ser barata, é uma GPU de entrada muito antiga incapaz de rodar jogos atuais em 1080p, falhando no requisito essencial da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07DHZ6W3B": {
+          "nota": 3,
+          "justificativa": "O produto é uma placa de vídeo AMD Radeon RX 460 2GB, que atende à busca por uma placa barata para jogos em 1080p, considerando o orçamento curto do perfil para uma primeira montagem.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B003ICX09A": {
+          "nota": 1,
+          "justificativa": "Trata-se de uma placa de vídeo muito antiga e de baixo desempenho (Radeon HD 5450 de 512MB), totalmente incapaz de rodar jogos atuais em Full HD, embora seja uma placa de vídeo.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B006IWK4LY": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo muito antiga (GeForce 210) totalmente incapaz de rodar jogos atuais em 1080p, embora seja uma placa de vídeo.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B01AY78MLM": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo GT 710, que apesar de ser barata, é extremamente fraca e incapaz de rodar jogos atuais em Full HD, falhando no requisito essencial da busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08ZY5LL72": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo de 2GB de baixo desempenho que não atende ao requisito essencial de rodar jogos atuais em full HD (1080p). Recebe nota 1 por ser uma placa de vídeo, mas um modelo inadequado para a busca.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0B3MNKJYK": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa gráfica SAPLOS Radeon HD 5450, que é uma GPU de entrada muito antiga (DirectX 11) voltada para tarefas básicas e multitelas, incapaz de rodar jogos atuais em 1080p conforme o perfil busca. Recebe nota 1 por ser uma placa de vídeo, mas totalmente inadequada para o propósito de jogar.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08RZ4H46X": {
+          "nota": 1,
+          "justificativa": "Trata-se de uma placa de vídeo de modelo antigo (HD 6770) que não possui capacidade para rodar jogos atuais em Full HD de forma satisfatória, embora seja barata e do tipo buscado.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B07ZV5XQNX": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo Radeon HD 5450, que é extremamente antiga e fraca, sendo totalmente incapaz de rodar jogos atuais em Full HD conforme buscado, recebendo nota 1 por ser apenas do mesmo tipo geral de produto.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0BNDM3BTX": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo RX 550, que apesar de ser barata, é uma placa de entrada muito fraca para rodar jogos atuais em Full HD adequadamente. Por ser uma placa de vídeo do mesmo tipo buscado para orçamento curto, recebe nota 1.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08ZY1QLBZ": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo GeForce GT 710, que pertence ao mesmo tipo buscado (placa de vídeo), mas é uma GPU de entrada muito antiga e fraca, incapaz de rodar jogos atuais em Full HD conforme o perfil do comprador.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B0CFC5YLCG": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo GeForce GT 710, que é do mesmo tipo de placa de vídeo buscada, mas trata-se de um modelo muito antigo e de entrada incapaz de rodar jogos atuais em Full HD.",
+          "modelo": "gemini-3.5-flash-lite",
+          "rubrica": "f3e5dc5b5a5f"
+        },
+        "B08P4Z8DC9": {
+          "nota": 1,
+          "justificativa": "O produto é uma placa de vídeo HD 7670 com apenas 1GB de VRAM, o que é insuficiente para rodar jogos atuais em Full HD adequadamente. Por ser um modelo muito antigo e fraco para o objetivo da busca, recebe nota 1.",
           "modelo": "gemini-3.5-flash-lite",
           "rubrica": "f3e5dc5b5a5f"
         }

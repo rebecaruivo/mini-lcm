@@ -1,0 +1,23 @@
+### GEMMA_MODELO=dados/modelos/gemma-ajustado · consultas=consultas-escolha
+Grade do peso da imagem na fusão · notas: ia · consultas de avaliacao/consultas-escolha.yaml
+
+| Categoria | Consultas | Peso da imagem | NDCG@10 | recall@10 | MRR |
+|---|---|---|---|---|---|
+| bonecas | 6 | 0 | 0.797 | 0.279 | 1.000 |
+| bonecas | 6 | 0.1 | 0.834 | 0.289 | 1.000 |
+| bonecas | 6 | 0.2 | 0.851 | 0.289 | 1.000 |
+| bonecas | 6 | 0.3 | 0.875 | 0.300 | 1.000 |
+| bonecas | 6 | 0.4 | 0.911 | 0.310 | 1.000 |
+| bonecas | 6 | 0.5 ← maior NDCG | 0.921 | 0.315 | 1.000 |
+| bonecas | 6 | 0.6 | 0.909 | 0.308 | 1.000 |
+| bonecas | 6 | 0.7 | 0.909 | 0.312 | 1.000 |
+| bonecas | 6 | 1 | 0.907 | 0.330 | 0.917 |
+| placas-de-video | 6 | 0 | 0.709 | 0.273 | 0.722 |
+| placas-de-video | 6 | 0.1 | 0.710 | 0.287 | 0.708 |
+| placas-de-video | 6 | 0.2 ← maior NDCG | 0.725 | 0.302 | 0.695 |
+| placas-de-video | 6 | 0.3 | 0.702 | 0.333 | 0.713 |
+| placas-de-video | 6 | 0.4 | 0.693 | 0.306 | 0.714 |
+| placas-de-video | 6 | 0.5 | 0.696 | 0.306 | 0.711 |
+| placas-de-video | 6 | 0.6 | 0.670 | 0.277 | 0.700 |
+| placas-de-video | 6 | 0.7 | 0.686 | 0.281 | 0.700 |
+| placas-de-video | 6 | 1 | 0.650 | 0.234 | 0.583 |
