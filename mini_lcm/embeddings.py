@@ -28,6 +28,7 @@ import logging
 import os
 import re
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from typing import Protocol
 
 import numpy as np
@@ -326,7 +327,6 @@ class EmbeddingGemma2(ClipLocal):
 
     def imagens(self, urls: list[str], registro: RegistroCusto | None = None) -> list[np.ndarray | None]:
         import tempfile
-        from pathlib import Path
 
         reg = registro or RegistroCusto(etapa="embeddings:imagem", modelo=self.NOME_G)
         saida: list[np.ndarray | None] = [None] * len(urls)
