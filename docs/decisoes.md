@@ -426,9 +426,48 @@ rodada uma vez, com o valor escolhido. Tabelas em `resultados-recomendacao.md`.
 
 ---
 
+## 2026-12-10 · Varredura de configurações do fine-tuning, escolhida pelo acompanhamento
+
+**Decisão:** antes da conferência, testar algumas configurações de treino numa varredura que
+roda sem supervisão (`mini-lcm varredura treinos/noite.yaml`, lançada por `scripts/noite.sh`)
+e escolher a vencedora pelo **acompanhamento**, não pelo gabarito.
+
+**O que a varredura testa** (oito treinos de 3 épocas, ~1 h a 1 h 30 numa RTX 5060 de 8 GB):
+
+| Grupo | Pergunta |
+|---|---|
+| Taxa de aprendizado (1e-5, 2e-5, 5e-5) | O treino original (2e-5, 2 épocas) estava longe do melhor ponto? |
+| Perda *cached* com lote 64 | Mais negativos por busca (63 em vez de 15) melhoram, mesmo com 8 GB? |
+| Negativos difíceis | Um produto errado e parecido para cada busca ensina mais que os negativos sorteados do lote? |
+| Sementes repetidas | Qual o tamanho do ruído? |
+
+**Por que o acompanhamento escolhe:** são ~1.200 buscas de 400 produtos que o treino não viu;
+a diferença entre configurações próximas aparece acima do ruído. O gabarito de escolha tem 6
+consultas por categoria: ao comparar oito configurações nele, alguma ganharia por sorte
+(maldição do vencedor) e o número reportado seria otimista. O gabarito confirma só a vencedora,
+e a conferência continua intocada até o modelo final.
+
+**Limite conhecido:** as buscas do acompanhamento têm o estilo do Gemini, não de pessoas. Uma
+configuração pode aprender esse estilo melhor sem buscar melhor. Por isso a vencedora ainda passa
+pelo gabarito de escolha, escrito à mão, antes da conferência.
+
+**Como roda sozinha:** cada treino num processo separado (falta de memória num não derruba os
+outros), resultados salvos por treino (rodar de novo pula os feitos), modelos não salvos durante a
+varredura (só métricas; o disco não enche), conferência de GPU, disco e tempo antes de começar,
+`nohup` e `systemd-inhibit` para sobreviver ao terminal fechado e à suspensão. A métrica é lida
+em todas as épocas e vale a melhor: assim a varredura também mostra se 2 épocas eram poucas ou
+demais.
+
+**Alternativas:** Optuna ou Ray Tune (busca automática de hiperparâmetros) fazem sentido com
+dezenas de treinos e um espaço grande; aqui são oito perguntas com hipótese clara, e uma lista
+explícita é mais fácil de explicar e reproduzir. O registro no MLflow já guarda parâmetros e
+curvas de cada treino.
+
+---
+
 ## 2026-12-03 · Fine-tuning na GPU local
 
-**Decisão:** o treino roda numa RTX 5060 Ti de 16 GB (WSL), pelo comando `mini-lcm treinar`,
+**Decisão:** o treino roda numa GPU NVIDIA local (série RTX 50), pelo comando `mini-lcm treinar`,
 em vez de um notebook no Colab. O código do treino fica versionado no pacote (`mini_lcm/treino.py`),
 e o modelo ajustado fica em `dados/modelos/` (fora do git).
 
@@ -448,16 +487,18 @@ e o modelo ajustado fica em `dados/modelos/` (fora do git).
   disponível para a comparação antes/depois.
 
 **Resultados (2026-12-10):**
-- **Treino:** 10.800 pares de 3.600 produtos, 2 épocas. A GPU desta execução era uma RTX
-  5060 de 8 GB, não a de 16 GB; com lote 64 faltou memória, então o treino rodou com
-  `--lote 16` (5,5 min). O fallback de lote menor já estava previsto no guia.
+- **Treino:** 10.800 pares de 3.600 produtos, 2 épocas, numa RTX 5060 de 8 GB. Com lote 64
+  faltou memória; o treino rodou com `--lote 16` (5,5 min). Lote menor significa menos
+  negativos por busca em cada passo (15 em vez de 63).
 - **Acompanhamento** (buscas sintéticas fora do treino): NDCG@10 de 0,343 para 0,373,
   recall@10 de 0,428 para 0,476, accuracy@1 de 0,260 para 0,280.
-- **Conjunto de escolha**, só notas da IA e o mesmo gabarito para os dois modelos: com o peso
-  escolhido pela regra, as bonecas vão de 0,721 (peso 0,7) para **0,921** (peso 0,5) e as
-  placas de 0,590 para **0,709** (peso 0). Nas bonecas, 0,5 e 0,7 não se distinguem
-  (diferença −0,012, IC 95% de −0,081 a +0,056); nas placas, 0,2 (0,725) não se distingue
-  de 0 (+0,016, IC de −0,013 a +0,048).
+- **Conjunto de escolha**, só notas da IA e o mesmo gabarito para os dois modelos. Regra do
+  peso, a mesma usada em todo o projeto: o maior NDCG@10 da grade sem chegar a 1 (nunca 100%
+  imagem). As bonecas vão de 0,721 (original, peso 0,7) para **0,921** (ajustado, peso 0,5) e
+  as placas de 0,590 (original, peso 0) para **0,725** (ajustado, peso 0,2). Os vizinhos não
+  se distinguem: nas bonecas, 0,5 contra 0,7 dá −0,012 (IC 95% de −0,081 a +0,056); nas
+  placas, 0,2 contra 0 dá +0,016 (IC de −0,013 a +0,048). A regra decide entre empates do
+  mesmo jeito em todas as escolhas, e fica fixada antes da conferência.
 - **Ressalvas:** são 6 consultas por categoria, e o conjunto de conferência ainda não foi
   rodado com o modelo ajustado. Por isso ele **não vira o padrão** ainda; a promoção depende
   da conferência. As notas humanas não servem para este antes/depois: o modelo ajustado traz

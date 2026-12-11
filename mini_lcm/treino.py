@@ -69,12 +69,53 @@ def resumo_dos_pares(treino: list[dict], acompanhamento: list[dict]) -> str:
             f"Acompanhamento: {len(acompanhamento)} pares de {len({p['item_id'] for p in acompanhamento})} produtos.")
 
 
+def minerar_negativos(modelo, consultas: list[str], positivos: list[str], ids: list[str], prompt_consulta: str,
+                      faixa: tuple[int, int] = (10, 50), semente: int = 0) -> list[str]:
+    """Um negativo difícil por busca: um produto ERRADO que o modelo atual acha parecido.
+
+    Para cada busca, os produtos são ordenados pela similaridade com ela, e o negativo é
+    sorteado entre as posições `faixa` (padrão: da 10ª à 50ª), pulando o produto certo.
+    Por que não a 1ª posição: as mais parecidas costumam ser produtos que também serviriam
+    para a busca (falsos negativos: outra Draculaura, outra placa low profile); ensinar o
+    modelo a afastá-los o confundiria. Da 10ª em diante, o produto é parecido, mas
+    provavelmente errado.
+    """
+    import random
+
+    import numpy as np
+
+    docs = sorted(set(zip(ids, positivos)))
+    doc_ids = [d[0] for d in docs]
+    vd = modelo.encode([d[1] for d in docs], normalize_embeddings=True, batch_size=64, show_progress_bar=False)
+    vq = modelo.encode(consultas, prompt=prompt_consulta, normalize_embeddings=True, batch_size=64,
+                       show_progress_bar=False)
+    sims = np.asarray(vq) @ np.asarray(vd).T
+    rng = random.Random(semente)
+    negativos = []
+    for linha, certo in zip(sims, ids):
+        ordem = [j for j in np.argsort(-linha) if doc_ids[j] != certo]
+        janela = ordem[faixa[0]:faixa[1]] or ordem[-1:]
+        negativos.append(docs[rng.choice(janela)][1])
+    return negativos
+
+
 def treinar(caminho_pares: Path, saida: Path, epocas: int = 1, taxa: float = 2e-5, lote: int = 64,
-            semente: int = 0, modelo_base: str = MODELO_BASE, registro: str = "none", avisar=print) -> dict:
+            semente: int = 0, modelo_base: str = MODELO_BASE, registro: str = "none", perda_nome: str = "mnrl",
+            mini_lote: int = 16, negativos_dificeis: bool = False, salvar_modelo: bool = True,
+            avisar=print) -> dict:
     """Treina e salva o modelo em `saida` (uma pasta por época em `saida/checkpoints`).
 
-    -> {"antes": métricas de acompanhamento, "depois": métricas, "gpu": nome da GPU}.
+    perda_nome: "mnrl" (lote inteiro na memória) ou "cached" (CachedMultipleNegativesRankingLoss:
+        o mesmo cálculo, feito em pedaços de `mini_lote`; permite lotes grandes, logo mais
+        negativos por busca, numa GPU de pouca memória, ao custo de ~1,5x mais tempo).
+    negativos_dificeis: acrescenta a cada par um produto errado parecido (`minerar_negativos`).
+    salvar_modelo: False na varredura (só métricas, sem gastar disco).
+
+    -> {"antes", "depois", "por_epoca", "gpu", "segundos", ...}.
     """
+    import time
+
+    inicio = time.time()
     try:
         import torch
         from datasets import Dataset
@@ -108,9 +149,16 @@ def treinar(caminho_pares: Path, saida: Path, epocas: int = 1, taxa: float = 2e-
     avisar(f"Parâmetros treináveis: {treinaveis / 1e6:.0f} milhões · congelados (imagem): {congelados / 1e6:.0f} milhões")
 
     prompt_consulta = modelo.prompts.get("SearchQuery", "")
-    dados = Dataset.from_dict({"anchor": [p["consulta"] for p in treino],
-                               "positive": [p["documento"] for p in treino]})
-    perda = losses.MultipleNegativesRankingLoss(modelo)
+    colunas = {"anchor": [p["consulta"] for p in treino], "positive": [p["documento"] for p in treino]}
+    if negativos_dificeis:
+        avisar("Minerando negativos difíceis com o modelo antes do treino...")
+        colunas["negative"] = minerar_negativos(modelo, colunas["anchor"], colunas["positive"],
+                                                [p["item_id"] for p in treino], prompt_consulta, semente=semente)
+    dados = Dataset.from_dict(colunas)
+    if perda_nome == "cached":
+        perda = losses.CachedMultipleNegativesRankingLoss(modelo, mini_batch_size=mini_lote)
+    else:
+        perda = losses.MultipleNegativesRankingLoss(modelo)
 
     avaliador = None
     if acompanhamento:
@@ -140,7 +188,7 @@ def treinar(caminho_pares: Path, saida: Path, epocas: int = 1, taxa: float = 2e-
         batch_sampler=BatchSamplers.NO_DUPLICATES,
         prompts={"anchor": prompt_consulta},
         eval_strategy="epoch" if avaliador else "no",
-        save_strategy="epoch",
+        save_strategy="epoch" if salvar_modelo else "no",
         save_only_model=True,  # sem o estado do otimizador: ~1,8 GB por época em vez de ~5 GB
         save_total_limit=3,
         logging_steps=20,
@@ -148,7 +196,7 @@ def treinar(caminho_pares: Path, saida: Path, epocas: int = 1, taxa: float = 2e-
         # Registro de experimentos: "tensorboard" (curvas de perda e métricas, local) ou "mlflow"
         # (cada treino vira uma execução com parâmetros e métricas, para comparar treinos).
         report_to=registro,
-        run_name=f"{saida.name}-ep{epocas}-lr{taxa:g}-lote{lote}",
+        run_name=f"{saida.name}-{perda_nome}-ep{epocas}-lr{taxa:g}-lote{lote}" + ("-negdif" if negativos_dificeis else ""),
     )
     trainer = SentenceTransformerTrainer(model=modelo, args=args, train_dataset=dados, loss=perda,
                                          evaluator=avaliador)
@@ -156,10 +204,18 @@ def treinar(caminho_pares: Path, saida: Path, epocas: int = 1, taxa: float = 2e-
 
     depois = metricas()
     avisar(f"Acompanhamento depois do treino: {depois}")
+    por_epoca = [{"epoca": round(e["epoch"], 2), **{k.split("acompanhamento_", 1)[-1]: round(v, 4)
+                  for k, v in e.items() if k.startswith("eval_acompanhamento_")
+                  and k.endswith(("ndcg@10", "recall@10", "accuracy@1"))}}
+                 for e in trainer.state.log_history if any(k.startswith("eval_acompanhamento_") for k in e)]
     saida.mkdir(parents=True, exist_ok=True)
-    modelo.save(str(saida))
-    resultado = {"antes": antes, "depois": depois, "gpu": gpu, "epocas": epocas, "taxa": taxa, "lote": lote,
-                 "pares_treino": len(treino), "pares_acompanhamento": len(acompanhamento)}
+    resultado = {"antes": antes, "depois": depois, "por_epoca": por_epoca, "gpu": gpu, "epocas": epocas,
+                 "taxa": taxa, "lote": lote, "perda": perda_nome, "mini_lote": mini_lote,
+                 "negativos_dificeis": negativos_dificeis, "semente": semente,
+                 "pares_treino": len(treino), "pares_acompanhamento": len(acompanhamento),
+                 "segundos": round(time.time() - inicio)}
+    if salvar_modelo:
+        modelo.save(str(saida))
+        avisar(f"Modelo salvo em {saida}. Para usar: GEMMA_MODELO={saida} mini-lcm ...")
     (saida / "treino.json").write_text(json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8")
-    avisar(f"Modelo salvo em {saida}. Para usar: GEMMA_MODELO={saida} mini-lcm ...")
     return resultado

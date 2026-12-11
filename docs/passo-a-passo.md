@@ -344,10 +344,10 @@ Python 3.12 (`python3.12 -m venv .venv`) e repita.
 
 **Treinar** (precisa de `dados/sinteticas/pares.jsonl`, seção 15):
 ```bash
-mini-lcm treinar --epocas 2 --lote 64        # salva em dados/modelos/gemma-ajustado (fora do git)
+mini-lcm treinar --epocas 2 --lote 64        # salva em dados/modelos/gemma-ajustado (fora do git); GPU de 8 GB: --lote 16
 ```
 Mostra o acompanhamento (NDCG@10 e recall@10 das buscas separadas) antes e depois. Se faltar
-memória (`CUDA out of memory`), use `--lote 32`.
+memória (`CUDA out of memory`), diminua o lote (`--lote 32`, ou 16 numa GPU de 8 GB).
 
 Para registrar cada treino (parâmetros, curva da perda, métricas por época) e comparar treinos
 diferentes numa página local:
@@ -355,6 +355,21 @@ diferentes numa página local:
 mini-lcm treinar --epocas 2 --registro mlflow
 mlflow ui                                    # abra http://localhost:5000
 ```
+
+**Varredura noturna (vários treinos sem supervisão).** Testa as configurações de
+`treinos/noite.yaml` uma depois da outra, sem salvar os modelos, e escolhe pelo acompanhamento:
+```bash
+mini-lcm varredura treinos/noite.yaml --conferir   # GPU, pares, disco e tempo estimado
+bash scripts/noite.sh                              # roda em segundo plano; pode fechar o terminal
+tail -f dados/varredura/noite-*.log                # acompanhar (Ctrl+C só para de olhar)
+```
+De manhã, o ranking está em `avaliacao/resultados/varredura-noite-<data>.md` (e no `mlflow ui`).
+Se a máquina desligou no meio, rode `bash scripts/noite.sh` de novo: os treinos feitos são pulados.
+Depois, treine a vencedora salvando o modelo, com as opções da linha dela, por exemplo:
+```bash
+mini-lcm treinar --perda cached --lote 64 --taxa 2e-5 --epocas 3 --saida dados/modelos/gemma-v2
+```
+e siga o passo abaixo com `GEMMA_MODELO=dados/modelos/gemma-v2`.
 
 **Recalcular os vetores com o modelo ajustado e medir com o gabarito.** O transformer é
 compartilhado entre texto e imagem: as fotos também precisam ser recalculadas. Os vetores do

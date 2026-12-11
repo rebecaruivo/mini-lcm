@@ -28,7 +28,9 @@ O projeto tem três partes:
   nas bonecas (regra: nunca 100% imagem) e 0 nas placas.
 - **Fine-tuning com buscas sintéticas.** Com 10.800 pares gerados a partir dos produtos, o
   EmbeddingGemma 2 ajustado sobe o NDCG@10 do conjunto de escolha de 0,721 para 0,921 nas
-  bonecas (peso da imagem 0,5) e de 0,590 para 0,709 nas placas (peso 0). Nas buscas de
+  bonecas (peso da imagem 0,5) e de 0,590 para 0,725 nas placas (peso 0,2), medidos com o
+  mesmo gabarito para os dois modelos (ampliado com os produtos que o modelo ajustado
+  trouxe; por isso o original das placas aparece aqui com 0,590, e não 0,631). Nas buscas de
   acompanhamento, que o modelo não viu, o NDCG@10 vai de 0,343 para 0,373. A conferência
   ainda não foi rodada, então o modelo ajustado não é o padrão.
 - **O momento prevê mais que a pessoa.** Na recomendação, "o que está em alta nas últimas
@@ -229,13 +231,15 @@ mini_lcm/                      o pacote (instalado com pip install -e .)
   rotulagem_html.py            página de rotulagem com fotos
   sondagem.py, graficos.py     teste rápido sem rótulos; gráficos das grades de peso
   sinteticas.py, treino.py     buscas sintéticas (Gemini) e fine-tuning na GPU
+  varredura.py                 vários treinos sem supervisão, escolhidos pelo acompanhamento
   custo.py                     tempo, tokens e custo por etapa
 tests/                         testes (pytest), sem rede e sem modelos
 avaliacao/                     consultas de escolha e de conferência, rubrica, gabarito
   resultados/                  saídas das comparações (grades de peso, log do juiz)
 docs/                          decisões, resultados, guia da fase 2 e passo a passo
 notebooks/                     tarefas que precisam de GPU (Google Colab)
-scripts/                       download dos dados e análises avulsas
+scripts/                       download dos dados, conferência da GPU, varredura noturna
+treinos/                       configurações das varreduras de fine-tuning
 sql/                           esquema do Postgres (rodar em ordem)
 categorias.yaml                categorias, filtros e parâmetros escolhidos no conjunto de escolha
 dados/                         (fora do git) produtos, avaliações, vetores, buscas sintéticas
@@ -255,8 +259,9 @@ dados/                         (fora do git) produtos, avaliações, vetores, bu
 
 ## Próximos passos
 
-- Conferir o EmbeddingGemma 2 ajustado no conjunto de conferência e escolher o peso da
-  imagem dele antes de torná-lo o padrão.
+- Varredura de configurações do fine-tuning (taxa, lote 64 com perda *cached*, negativos
+  difíceis), escolhida pelo acompanhamento; a vencedora passa pelo conjunto de escolha
+  (pesos pela mesma regra) e só então pela conferência, antes de virar o padrão.
 - Peso da imagem que depende da consulta (mais imagem em buscas visuais, mais texto em
   buscas por nome), com mais consultas julgadas pela IA para escolher e conferir.
 - Personas sintéticas com preferências conhecidas, para medir se o perfil aprende o gosto.

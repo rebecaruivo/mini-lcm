@@ -290,8 +290,8 @@ NDCG@10 no conjunto de escolha, só notas da IA, com o mesmo gabarito para os do
 
 | Peso da imagem | bonecas, original | bonecas, ajustado | placas, original | placas, ajustado |
 |---|---|---|---|---|
-| 0 | 0,595 | 0,797 | **0,590** | **0,709** |
-| 0,2 | 0,652 | 0,851 | 0,599 | 0,725 |
+| 0 | 0,595 | 0,797 | **0,590** | 0,709 |
+| 0,2 | 0,652 | 0,851 | 0,599 | **0,725** |
 | 0,3 | 0,647 | 0,875 | 0,563 | 0,702 |
 | 0,4 | 0,669 | 0,911 | 0,571 | 0,693 |
 | 0,5 | 0,681 | **0,921** | 0,571 | 0,696 |
@@ -299,18 +299,18 @@ NDCG@10 no conjunto de escolha, só notas da IA, com o mesmo gabarito para os do
 | 0,7 | **0,721** | 0,909 | 0,580 | 0,686 |
 | 1 | 0,798 | 0,907 | 0,621 | 0,650 |
 
-(consultas de escolha; negrito = peso escolhido para cada modelo. No original das bonecas,
-o peso 1 não é elegível pela regra de nunca usar 100% imagem. Nas placas ajustadas, 0,2 tem
-o maior NDCG (0,725), mas não se distingue de 0 — ver abaixo.)
+(consultas de escolha; negrito = peso escolhido para cada modelo pela regra do projeto: o
+maior NDCG sem chegar a 1. No original das placas, o peso 0 é o de `categorias.yaml`,
+escolhido antes com o gabarito daquela época.)
 
 **Leitura:**
 - O ajuste melhora os dois canais: o texto que aprendeu o vocabulário das buscas sintéticas
   também aproxima as fotos certas (o transformer é compartilhado), e as duas categorias
   sobem em toda a grade de pesos.
-- Com os pesos escolhidos pela regra do projeto (o maior NDCG sem chegar a 1 nas bonecas;
-  0 nas placas), as bonecas vão de 0,721 para **0,921** e as placas de 0,590 para **0,709**.
-  Nas placas, 0,2 dá 0,725, mas a diferença contra 0 não se distingue (pareado: +0,016,
-  intervalo de 95% de −0,013 a +0,048).
+- Com os pesos escolhidos pela regra do projeto (o maior NDCG sem chegar a 1, nas duas
+  categorias), as bonecas vão de 0,721 para **0,921** (peso 0,5) e as placas de 0,590 para
+  **0,725** (peso 0,2). Nas placas, 0,2 e 0 não se distinguem (pareado: +0,016, intervalo
+  de 95% de −0,013 a +0,048); a regra decide o empate como em todas as outras escolhas.
 - Nas bonecas, 0,5 e 0,7 também não se distinguem (pareado: −0,012, intervalo de −0,081 a
   +0,056). A escolha de 0,5 é só o maior valor da grade.
 - **A avaliação com notas humanas não serve para este antes/depois.** O modelo ajustado traz

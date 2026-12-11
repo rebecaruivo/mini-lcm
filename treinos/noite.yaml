@@ -1,0 +1,31 @@
+# Varredura noturna do fine-tuning do EmbeddingGemma 2.
+#   mini-lcm varredura treinos/noite.yaml --conferir   # confere GPU, disco e tempo
+#   bash scripts/noite.sh                              # roda sem supervisão
+#
+# Seleção pelo acompanhamento (~1.200 buscas sintéticas de produtos fora do treino, no
+# melhor ponto entre as épocas); o gabarito confirma só o vencedor no dia seguinte.
+# Lote 16 e mini_lote 16 cabem numa GPU de 8 GB. Os modelos não são salvos, só as métricas.
+
+padrao:
+  epocas: 3
+  lote: 16
+  perda: mnrl
+  mini_lote: 16
+  negativos_dificeis: false
+  semente: 0
+  registro: mlflow
+
+treinos:
+  # 1. Taxa de aprendizado, com a configuração já usada (perda comum, lote 16)
+  - {nome: mnrl16-lr1e-5, taxa: 1.0e-5}
+  - {nome: mnrl16-lr2e-5, taxa: 2.0e-5}
+  - {nome: mnrl16-lr5e-5, taxa: 5.0e-5}
+  # 2. Lote 64 sem estourar a memória: a perda "cached" calcula em pedaços de 16
+  #    (cada busca aprende contra 63 produtos errados em vez de 15)
+  - {nome: cached64-lr2e-5, perda: cached, lote: 64, taxa: 2.0e-5}
+  - {nome: cached64-lr5e-5, perda: cached, lote: 64, taxa: 5.0e-5}
+  # 3. Negativos difíceis: um produto errado parecido para cada busca
+  - {nome: cached64-negdif-lr2e-5, perda: cached, lote: 64, mini_lote: 8, taxa: 2.0e-5, negativos_dificeis: true}
+  # 4. Ruído: a mesma configuração com outras sementes
+  - {nome: cached64-lr2e-5-s1, perda: cached, lote: 64, taxa: 2.0e-5, semente: 1}
+  - {nome: cached64-lr2e-5-s2, perda: cached, lote: 64, taxa: 2.0e-5, semente: 2}

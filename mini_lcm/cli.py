@@ -30,6 +30,7 @@
     mini-lcm sinteticas gerar --simular    # buscas sintéticas para o fine-tuning: ver o pedido
     mini-lcm sinteticas gerar              # uma chamada por produto (retoma de onde parou); depois: montar
     mini-lcm treinar --epocas 2 --lote 64   # fine-tuning na GPU local; depois GEMMA_MODELO=dados/modelos/gemma-ajustado
+    mini-lcm varredura treinos/noite.yaml --conferir   # vários treinos sem supervisão (scripts/noite.sh)
     mini-lcm custos
     mini-lcm status
 
@@ -628,7 +629,29 @@ def cmd_treinar(cfg: Config, arm: Armazenamento, args) -> None:
         sys.exit(f"Arquivo de pares não encontrado: {pares}. Rode antes: mini-lcm sinteticas montar")
     saida = Path(args.saida) if args.saida else cfg.pasta_dados / "modelos" / "gemma-ajustado"
     treinar(pares, saida, epocas=args.epocas, taxa=args.taxa, lote=args.lote, semente=args.semente,
-            registro=args.registro)
+            registro=args.registro, perda_nome=args.perda, mini_lote=args.mini_lote,
+            negativos_dificeis=args.negativos_dificeis, salvar_modelo=not args.sem_salvar)
+
+
+def cmd_varredura(cfg: Config, arm: Armazenamento, args) -> None:
+    from datetime import date
+
+    from . import varredura as v
+
+    config = Path(args.config)
+    pares = Path(args.pares) if args.pares else cfg.pasta_dados / "sinteticas" / "pares.jsonl"
+    pasta = Path(args.pasta) if args.pasta else cfg.pasta_dados / "varredura"
+    treinos = v.carregar_config(config)
+    if args.conferir:
+        problemas = v.conferir(treinos, pares, pasta)
+        print("Pronto para começar." if not problemas else "Problemas:\n- " + "\n- ".join(problemas))
+        return
+    linhas = v.resultados(treinos, pasta) if args.relatorio else v.rodar(config, pares, pasta)
+    texto = v.relatorio(linhas, config.stem)
+    destino = cfg.pasta_avaliacao / "resultados" / f"varredura-{config.stem}-{date.today():%Y%m%d}.md"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(texto, encoding="utf-8")
+    print(f"\n{texto}\nRelatório salvo em {destino}")
 
 
 def cmd_custos(cfg: Config, arm: Armazenamento, args) -> None:
@@ -827,7 +850,20 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--semente", type=int, default=0)
     s.add_argument("--registro", choices=["none", "tensorboard", "mlflow"], default="none",
                    help="registro de experimentos (tensorboard: curvas; mlflow: comparar treinos)")
+    s.add_argument("--perda", choices=["mnrl", "cached"], default="mnrl",
+                   help="cached: lote grande em pedaços (mais negativos com pouca memória de GPU)")
+    s.add_argument("--mini-lote", type=int, default=16, help="tamanho dos pedaços da perda cached")
+    s.add_argument("--negativos-dificeis", action="store_true", help="um produto errado parecido por busca")
+    s.add_argument("--sem-salvar", action="store_true", help="só métricas, sem salvar o modelo (varredura)")
     s.set_defaults(func=cmd_treinar, sem_armazenamento=False)
+
+    s = sub.add_parser("varredura", help="vários treinos em sequência, sem supervisão (ex.: à noite)")
+    s.add_argument("config", help="arquivo de treinos, ex.: treinos/noite.yaml")
+    s.add_argument("--pares", help="padrão: dados/sinteticas/pares.jsonl")
+    s.add_argument("--pasta", help="padrão: dados/varredura")
+    s.add_argument("--conferir", action="store_true", help="só confere GPU, disco e tempo estimado")
+    s.add_argument("--relatorio", action="store_true", help="só refaz o relatório com o que já rodou")
+    s.set_defaults(func=cmd_varredura)
 
     sub.add_parser("custos", help="tempo e custo por etapa").set_defaults(func=cmd_custos)
     sub.add_parser("status", help="quantos itens e vetores existem").set_defaults(func=cmd_status)
