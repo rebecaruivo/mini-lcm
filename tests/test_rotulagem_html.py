@@ -127,7 +127,7 @@ def test_cli_julgar_lote_e_rotular_amostra(indexado, tmp_path, monkeypatch, caps
     monkeypatch.setattr(cli, "carregar_config", lambda: cfg)
     juiz = JuizFalso()
     juiz.versao_rubrica = "v1"
-    monkeypatch.setattr(cli, "_juiz", lambda cfg: juiz)
+    monkeypatch.setattr(cli.avaliacao, "_juiz", lambda cfg: juiz)
     lote = tmp_path / "consultas.yaml"
     lote.write_text("consultas:\n  - texto: draculaura\n    tipo: nome\n    filtros: {categoria: bonecas}\n"
                     "    perfil: colecionadora\n", encoding="utf-8")
