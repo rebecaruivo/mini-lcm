@@ -13,6 +13,28 @@ O projeto tem três partes:
 2. **Recomendação** a partir do histórico de cada pessoa.
 3. **Avaliação** das duas, feita para não enganar quem a faz.
 
+```mermaid
+flowchart LR
+    A[Produtos e avaliações<br/>da Amazon] --> B[Vetores de<br/>texto e foto]
+    B --> C[Busca<br/>texto + foto + filtros]
+    A --> D[Perfil da pessoa<br/>e o que está em alta]
+    B --> D
+    D --> E[Recomendação<br/>com o motivo]
+    D -. reordena .-> C
+    C --> F[Avaliação<br/>gabarito e juiz de IA]
+    E --> G[Avaliação<br/>cortes por data]
+```
+
+**Onde está cada coisa** ([mapa completo](#estrutura)):
+
+| Caminho | O que tem |
+|---|---|
+| [`mini_lcm/busca.py`](mini_lcm/busca.py) | a busca |
+| [`mini_lcm/recomendacao.py`](mini_lcm/recomendacao.py) | os oito métodos de recomendação |
+| [`mini_lcm/avaliacao.py`](mini_lcm/avaliacao.py) · [`juiz.py`](mini_lcm/juiz.py) | métricas e juiz de IA |
+| [`mini_lcm/cli/`](mini_lcm/cli) | os comandos, um arquivo por assunto |
+| [`avaliacao/`](avaliacao) · [`docs/`](docs) · [`tests/`](tests) | gabarito e resultados, decisões e testes |
+
 ## Principais resultados
 
 - **Um modelo por canal na busca.** O codificador de texto do CLIP, feito para comparar
