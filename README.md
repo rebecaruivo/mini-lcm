@@ -218,7 +218,9 @@ execução em [docs/resultados-testes.md](docs/resultados-testes.md).
 
 ```text
 mini_lcm/                      o pacote (instalado com pip install -e .)
-  cli.py, config.py            linha de comando e configuração (.env, categorias.yaml)
+  cli/                         linha de comando, um arquivo por assunto:
+                               catalogo, busca, avaliacao, recomendacao, treino
+  config.py                    configuração (.env, categorias.yaml)
   modelos.py                   tipos de dados: produto, avaliação, filtros
   amazon.py                    importação (centrada em usuários, catálogo completo, datas)
   armazenamento.py, migracao.py  arquivos locais ou Postgres + pgvector, mesma interface

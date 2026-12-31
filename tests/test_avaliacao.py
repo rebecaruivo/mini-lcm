@@ -157,7 +157,7 @@ def test_cli_fluxo_de_calibracao(catalogo, tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(cli, "carregar_config", lambda: cfg)
     juiz = JuizFalso()
     juiz.versao_rubrica = "v1"
-    monkeypatch.setattr(cli, "_juiz", lambda c: juiz)
+    monkeypatch.setattr(cli.avaliacao, "_juiz", lambda c: juiz)
     arm = cli.abrir_armazenamento(cfg)
     arm.salvar_itens(itens)
     cli.main(["indexar"])
